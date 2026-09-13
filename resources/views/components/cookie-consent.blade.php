@@ -11,29 +11,29 @@
          class="fixed bottom-0 left-0 right-0 z-[100] p-4 sm:p-6 pb-safe pointer-events-none"
          style="display: none;">
         
-        <div class="max-w-5xl mx-auto bg-[#0f172a]/95 backdrop-blur-xl border border-slate-700/50 rounded-xl shadow-2xl p-5 sm:p-6 lg:p-8 pointer-events-auto flex flex-col md:flex-row gap-6 items-start md:items-center">
-            
+        <div class="max-w-5xl mx-auto bg-white border border-slate-200 rounded-xl shadow-lg p-5 sm:p-6 lg:p-8 pointer-events-auto flex flex-col md:flex-row gap-6 items-start md:items-center">
+
             <div class="flex-grow">
                 <div class="flex items-center gap-3 mb-3">
                     <span class="text-2xl text-accent-500"><i class="fa-solid fa-cookie-bite"></i></span>
-                    <h3 class="text-white font-bold text-lg sm:text-xl">We Value Your Privacy</h3>
+                    <h3 class="text-slate-900 font-bold text-lg sm:text-xl">We Value Your Privacy</h3>
                 </div>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-2">
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-2">
                     We use cookies and similar technologies to keep our website secure, improve performance, remember your preferences, and understand how our services are used. With your permission, we may also use analytics and optional cookies to enhance your experience.
                 </p>
                 <p class="text-slate-400 text-xs sm:text-sm">
                     You can accept all cookies, reject optional cookies, or customize your preferences at any time.
                 </p>
             </div>
-            
+
             <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3 w-full md:w-auto flex-shrink-0">
-                <button @click="acceptAll()" class="w-full sm:w-auto px-6 py-2.5 bg-accent-500 hover:bg-accent-400 text-slate-900 font-bold rounded-sm transition-colors text-sm shadow-lg hover:shadow-accent-500/25">
+                <button @click="acceptAll()" class="w-full sm:w-auto px-6 py-2.5 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-md transition-colors text-sm">
                     Accept All
                 </button>
-                <button @click="rejectOptional()" class="w-full sm:w-auto px-6 py-2.5 bg-[#1e293b] hover:bg-[#334155] text-white font-medium rounded-sm border border-slate-600 transition-colors text-sm">
+                <button @click="rejectOptional()" class="w-full sm:w-auto px-6 py-2.5 bg-white hover:bg-slate-50 text-slate-900 font-medium rounded-md border border-slate-300 transition-colors text-sm">
                     Reject Optional
                 </button>
-                <button @click="openPreferences()" class="w-full sm:w-auto px-6 py-2.5 bg-transparent hover:bg-white/5 text-slate-300 font-medium rounded-sm transition-colors text-sm underline underline-offset-4">
+                <button @click="openPreferences()" class="w-full sm:w-auto px-6 py-2.5 bg-transparent hover:bg-slate-50 text-slate-500 font-medium rounded-md transition-colors text-sm underline underline-offset-4">
                     Customize
                 </button>
             </div>

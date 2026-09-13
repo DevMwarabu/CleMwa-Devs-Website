@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
     <head>
         @include('partials.gtag-head')
         @include('partials.gtm-head')
@@ -36,15 +36,6 @@
         <!-- Vite Assets -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         
-        <!-- Theme Initialization -->
-        <script>
-            if (localStorage.getItem('theme') === 'light') {
-                document.documentElement.classList.remove('dark');
-            }
-        </script>
-        
-
-        
         <style>
             @media print {
                 .no-print { display: none !important; }
@@ -58,7 +49,7 @@
             }
         </style>
     </head>
-    <body class="bg-[#0f172a] text-slate-300 font-sans antialiased selection:bg-accent-500 selection:text-white min-h-screen flex flex-col"
+    <body class="bg-white text-slate-600 font-sans antialiased selection:bg-accent-500 selection:text-white min-h-screen flex flex-col"
           x-data="{ scrollProgress: 0, scrolled: false }"
           @scroll.window="
             scrollProgress = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
@@ -67,27 +58,26 @@
         @include('partials.gtm-body')
 
         <!-- Reading Progress Bar -->
-        <div class="fixed top-0 left-0 h-1 bg-accent-500 z-[60] transition-all duration-150 ease-out no-print" 
+        <div class="fixed top-0 left-0 h-1 bg-accent-500 z-[60] transition-all duration-150 ease-out no-print"
              :style="`width: ${scrollProgress}%`"></div>
 
         <!-- Minimal Navigation -->
-        <header class="fixed top-0 w-full z-50 transition-all duration-300 no-print"
-                :class="scrolled ? 'bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-sm' : 'bg-transparent'">
+        <header class="fixed top-0 w-full z-50 transition-all duration-300 no-print bg-white/90 backdrop-blur-sm border-b border-slate-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-20">
                     <!-- Logo -->
                     <div class="flex-shrink-0">
-                        <a href="/" class="flex items-center gap-2 group">
+                        <a href="/" class="flex items-center gap-2">
                             <img src="/favicon.svg" alt="CleMwa Developers" class="w-8 h-8 rounded-sm">
-                            <span class="font-heading font-bold text-lg text-white tracking-tight print-text-black">CleMwa<span class="text-slate-400 print-text-black">Devs</span></span>
+                            <span class="font-heading font-bold text-lg text-slate-900 tracking-tight print-text-black">CleMwa<span class="text-slate-400 print-text-black">Devs</span></span>
                         </a>
                     </div>
 
                     <!-- Right Links -->
                     <nav class="flex items-center space-x-6">
-                        <a href="/" class="text-slate-300 hover:text-white text-sm font-medium transition-colors hidden sm:block">Home</a>
-                        <a href="/contact" class="text-slate-300 hover:text-white text-sm font-medium transition-colors hidden sm:block">Contact</a>
-                        <a href="/" class="flex items-center gap-2 text-accent-500 hover:text-accent-400 text-sm font-semibold transition-colors bg-accent-500/10 hover:bg-accent-500/20 px-4 py-2 rounded-sm">
+                        <a href="/" class="text-slate-600 hover:text-slate-900 text-sm font-medium transition-colors hidden sm:block">Home</a>
+                        <a href="/contact" class="text-slate-600 hover:text-slate-900 text-sm font-medium transition-colors hidden sm:block">Contact</a>
+                        <a href="/" class="flex items-center gap-2 text-accent-600 hover:text-accent-700 text-sm font-semibold transition-colors bg-accent-500/10 hover:bg-accent-500/20 px-4 py-2 rounded-md">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                             </svg>

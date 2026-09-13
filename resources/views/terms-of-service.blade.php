@@ -1,33 +1,33 @@
 <x-layouts.legal title="Terms of Service - CleMwa Developers" description="Our Terms of Service govern your use of CleMwa Developers' products and services.">
     <!-- Hero Section -->
-    <div class="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 text-center pt-8 pb-16 md:pt-16 md:pb-24 border-b border-slate-800">
-        <h1 class="text-[32px] md:text-[48px] font-bold text-white mb-4 leading-tight">Terms of Service</h1>
-        <p class="text-[18px] md:text-[20px] text-slate-400 mb-10">Please read these terms carefully before using our services.</p>
+    <div class="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 text-center pt-8 pb-16 md:pt-16 md:pb-24 border-b border-slate-200">
+        <h1 class="text-[32px] md:text-[48px] font-bold text-slate-900 mb-4 leading-tight">Terms of Service</h1>
+        <p class="text-[18px] md:text-[20px] text-slate-500 mb-10">Please read these terms carefully before using our services.</p>
         
-        <p class="text-[16px] md:text-[18px] text-slate-300 max-w-[800px] mx-auto mb-12 leading-[1.8]">
+        <p class="text-[16px] md:text-[18px] text-slate-600 max-w-[800px] mx-auto mb-12 leading-[1.8]">
             These Terms of Service ("Terms") govern your access to and use of our website, software products, mobile applications, APIs, cloud services, and any other digital services provided by CleMwa Developers.
         </p>
         
         <div class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8 text-sm text-slate-400">
             <div>
                 <span class="block text-slate-500 uppercase tracking-wider text-[10px] sm:text-xs mb-1">Last Updated</span>
-                <span class="text-white font-medium">July 16, 2026</span>
+                <span class="text-slate-900 font-medium">July 16, 2026</span>
             </div>
-            <div class="hidden sm:block w-px h-8 bg-slate-800"></div>
+            <div class="hidden sm:block w-px h-8 bg-slate-200"></div>
             <div>
                 <span class="block text-slate-500 uppercase tracking-wider text-[10px] sm:text-xs mb-1">Effective Date</span>
-                <span class="text-white font-medium">July 16, 2026</span>
+                <span class="text-slate-900 font-medium">July 16, 2026</span>
             </div>
-            <div class="hidden sm:block w-px h-8 bg-slate-800"></div>
+            <div class="hidden sm:block w-px h-8 bg-slate-200"></div>
             <div>
                 <span class="block text-slate-500 uppercase tracking-wider text-[10px] sm:text-xs mb-1">Estimated Reading Time</span>
-                <span class="text-white font-medium">15 Minutes</span>
+                <span class="text-slate-900 font-medium">15 Minutes</span>
             </div>
         </div>
         
         <!-- Interactive Actions -->
         <div class="mt-12 flex items-center justify-center gap-4 no-print">
-            <button onclick="window.print()" class="flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-white bg-[#1e293b] hover:bg-[#334155] px-5 py-2.5 rounded-full transition-colors border border-slate-700">
+            <button onclick="window.print()" class="flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-50 px-5 py-2.5 rounded-full transition-colors border border-slate-300">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                 </svg>
@@ -44,11 +44,11 @@
             
             <!-- Sticky TOC (Sidebar) -->
             <div class="lg:w-72 flex-shrink-0 no-print">
-                <div class="sticky top-32 max-h-[calc(100vh-10rem)] overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent">
-                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-6">Contents</h3>
+                <div class="sticky top-32 max-h-[calc(100vh-10rem)] overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-6">Contents</h3>
                     
                     <!-- Mobile TOC Toggle -->
-                    <button @click="mobileTocOpen = !mobileTocOpen" class="lg:hidden w-full flex items-center justify-between bg-[#1e293b] px-4 py-3 rounded-sm text-sm font-medium text-white border border-slate-700 mb-4">
+                    <button @click="mobileTocOpen = !mobileTocOpen" class="lg:hidden w-full flex items-center justify-between bg-white px-4 py-3 rounded-md text-sm font-medium text-slate-900 border border-slate-300 mb-4">
                         <span>Navigate Sections</span>
                         <svg class="w-4 h-4 transform transition-transform" :class="mobileTocOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -61,7 +61,7 @@
                             <a :href="`#${section.id}`" 
                                @click="mobileTocOpen = false"
                                class="block py-2 px-3 -mx-3 rounded-sm text-[14px] transition-colors duration-200"
-                               :class="activeSection === section.id ? 'bg-accent-500/10 text-accent-500 font-semibold' : 'text-slate-400 hover:text-white'">
+                               :class="activeSection === section.id ? 'bg-accent-500/10 text-accent-600 font-semibold' : 'text-slate-500 hover:text-slate-900'">
                                 <span x-text="section.title"></span>
                             </a>
                         </template>
@@ -73,29 +73,29 @@
             <div class="lg:w-[850px] w-full flex-grow pb-32 max-w-full">
                 
                 <style>
-                    /* Specialized Netflix-Style Document Typography */
+                    /* Legal document typography — light theme */
                     .legal-content section { margin-bottom: 4rem; scroll-margin-top: 120px; }
-                    .legal-content h2 { color: white; font-size: 32px; font-weight: 700; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.3; display: flex; align-items: center; gap: 0.75rem; }
-                    .legal-content h3 { color: white; font-size: 24px; font-weight: 600; margin-top: 2.5rem; margin-bottom: 1rem; line-height: 1.4; }
-                    .legal-content p { color: #cbd5e1; font-size: 18px; line-height: 1.8; margin-bottom: 1.5rem; max-width: 80ch; }
-                    .legal-content ul { color: #cbd5e1; font-size: 18px; line-height: 1.8; margin-bottom: 1.5rem; list-style-type: none; padding-left: 0; max-width: 80ch; }
+                    .legal-content h2 { color: #0f172a; font-size: 32px; font-weight: 700; margin-top: 0; margin-bottom: 1.5rem; line-height: 1.3; display: flex; align-items: center; gap: 0.75rem; }
+                    .legal-content h3 { color: #0f172a; font-size: 24px; font-weight: 600; margin-top: 2.5rem; margin-bottom: 1rem; line-height: 1.4; }
+                    .legal-content p { color: #475569; font-size: 18px; line-height: 1.8; margin-bottom: 1.5rem; max-width: 80ch; }
+                    .legal-content ul { color: #475569; font-size: 18px; line-height: 1.8; margin-bottom: 1.5rem; list-style-type: none; padding-left: 0; max-width: 80ch; }
                     .legal-content ul li { position: relative; padding-left: 1.5rem; margin-bottom: 0.75rem; }
-                    .legal-content ul li::before { content: "•"; color: #38bdf8; position: absolute; left: 0; font-size: 24px; line-height: 1.5; top: -2px; }
-                    .legal-content a { color: #38bdf8; text-decoration: underline; text-underline-offset: 4px; transition: color 0.2s; }
-                    .legal-content a:hover { color: #7dd3fc; text-decoration-color: #7dd3fc; }
-                    .legal-content hr { border-color: #1e293b; margin: 4rem 0; border-width: 1px; }
-                    .legal-content strong { color: white; font-weight: 600; }
-                    
+                    .legal-content ul li::before { content: "•"; color: #2563eb; position: absolute; left: 0; font-size: 24px; line-height: 1.5; top: -2px; }
+                    .legal-content a { color: #2563eb; text-decoration: underline; text-underline-offset: 4px; transition: color 0.2s; }
+                    .legal-content a:hover { color: #1d4ed8; }
+                    .legal-content hr { border-color: #e2e8f0; margin: 4rem 0; border-width: 1px; }
+                    .legal-content strong { color: #0f172a; font-weight: 600; }
+
                     /* Highlight Boxes */
-                    .highlight-box { background-color: #1e293b; border-left: 4px solid #38bdf8; padding: 1.5rem 2rem; border-radius: 4px; margin-bottom: 2.5rem; margin-top: 1.5rem; }
+                    .highlight-box { background-color: #f1f5f9; border-left: 4px solid #2563eb; padding: 1.5rem 2rem; border-radius: 4px; margin-bottom: 2.5rem; margin-top: 1.5rem; }
                     .highlight-box.security { border-color: #10b981; }
                     .highlight-box.important { border-color: #f59e0b; }
-                    .highlight-box h4 { color: white; font-size: 18px; font-weight: 700; margin-top: 0; margin-bottom: 0.5rem; }
+                    .highlight-box h4 { color: #0f172a; font-size: 18px; font-weight: 700; margin-top: 0; margin-bottom: 0.5rem; }
                     .highlight-box p { font-size: 16px; margin-bottom: 0; }
-                    
-                    .copy-link { opacity: 0; transition: all 0.2s; color: #64748b; cursor: pointer; padding: 4px; border-radius: 4px; }
+
+                    .copy-link { opacity: 0; transition: all 0.2s; color: #94a3b8; cursor: pointer; padding: 4px; border-radius: 4px; }
                     .legal-content h2:hover .copy-link { opacity: 1; }
-                    .copy-link:hover { color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
+                    .copy-link:hover { color: #2563eb; background: rgba(37, 99, 235, 0.1); }
                 </style>
 
                 <div class="legal-content">
@@ -602,25 +602,25 @@
                     <hr>
 
                     <!-- Contact Card -->
-                    <div class="bg-[#1e293b] border border-slate-700 rounded-lg p-8 md:p-12 text-center mt-16 no-print">
-                        <h3 class="!mt-0 !mb-4 text-[32px] font-bold text-white">Have a Question?</h3>
-                        <p class="text-slate-300 text-[18px] mb-8 leading-[1.6]">
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-8 md:p-12 text-center mt-16 no-print">
+                        <h3 class="!mt-0 !mb-4 text-[32px] font-bold text-slate-900">Have a Question?</h3>
+                        <p class="text-slate-600 text-[18px] mb-8 leading-[1.6]">
                             If you have any questions regarding these Terms of Service, please reach out to our legal team.
                         </p>
                         
                         <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-10 text-left">
                             <div>
-                                <span class="block text-slate-500 uppercase tracking-wider text-xs font-bold mb-1">Legal Inquiries</span>
+                                <span class="block text-slate-400 uppercase tracking-wider text-xs font-bold mb-1">Legal Inquiries</span>
                                 <a href="mailto:legal@clemwadevelopers.com" class="text-accent-500 font-medium hover:underline text-[16px]">legal@clemwadevelopers.com</a>
                             </div>
-                            <div class="hidden md:block w-px h-10 bg-slate-700"></div>
+                            <div class="hidden md:block w-px h-10 bg-slate-200"></div>
                             <div>
-                                <span class="block text-slate-500 uppercase tracking-wider text-xs font-bold mb-1">General Support</span>
+                                <span class="block text-slate-400 uppercase tracking-wider text-xs font-bold mb-1">General Support</span>
                                 <a href="mailto:support@clemwadevelopers.com" class="text-accent-500 font-medium hover:underline text-[16px]">support@clemwadevelopers.com</a>
                             </div>
                         </div>
                         
-                        <a href="/contact" class="inline-block bg-white text-slate-900 font-bold px-8 py-4 rounded-sm hover:bg-slate-200 transition-colors shadow-lg hover:scale-105 active:scale-95 text-[16px]">
+                        <a href="/contact" class="inline-block bg-slate-900 text-white font-semibold px-8 py-4 rounded-md hover:bg-slate-700 transition-colors text-[16px]">
                             Contact Us
                         </a>
                     </div>

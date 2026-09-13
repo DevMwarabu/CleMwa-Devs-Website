@@ -29,9 +29,9 @@
                  x-transition:leave="ease-in duration-200" 
                  x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" 
                  x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" 
-                 class="relative transform overflow-hidden rounded-xl bg-[#0f172a] border border-slate-700 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-md">
-                
-                <div class="bg-[#0f172a] px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                 class="relative transform overflow-hidden rounded-xl bg-white border border-slate-200 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-md">
+
+                <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
                     <div class="sm:flex sm:items-start">
                         <!-- Icon -->
                         <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full sm:mx-0 sm:h-10 sm:w-10"
@@ -39,17 +39,17 @@
                             <i :class="icon"></i>
                         </div>
                         <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
-                            <h3 class="text-lg font-bold leading-6 text-white" id="modal-title" x-text="title"></h3>
+                            <h3 class="text-lg font-bold leading-6 text-slate-900" id="modal-title" x-text="title"></h3>
                             <div class="mt-2">
-                                <p class="text-sm text-slate-300 leading-relaxed" x-text="message"></p>
+                                <p class="text-sm text-slate-500 leading-relaxed" x-text="message"></p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="bg-[#1e293b]/50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-slate-800">
-                    <button type="button" 
+                <div class="bg-slate-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-slate-200">
+                    <button type="button"
                             @click="closeDialog()"
-                            class="inline-flex w-full justify-center rounded-sm px-6 py-2.5 text-sm font-bold shadow-sm sm:ml-3 sm:w-auto transition-colors"
+                            class="inline-flex w-full justify-center rounded-md px-6 py-2.5 text-sm font-semibold shadow-sm sm:ml-3 sm:w-auto transition-colors"
                             :class="buttonClass"
                             x-text="buttonText">
                     </button>
