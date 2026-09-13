@@ -53,7 +53,7 @@
                     <div>
                         <span class="text-2xl font-bold text-slate-900 tracking-tight">CleMwa<span class="text-accent-500">Devs</span></span>
                         @if(!empty($foundedEvent?->date))
-                        <p class="text-[11px] text-slate-400 tracking-wide">Est. {{ $foundedEvent->date }} &middot; Kericho, Kenya</p>
+                        <p class="text-[11px] text-slate-400 tracking-wide">Est. {{ $foundedEvent->date }} &middot; Nairobi, Kenya</p>
                         @endif
                     </div>
                 </div>
