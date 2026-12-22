@@ -21,7 +21,7 @@ class MwarabuPortfolioSeeder extends Seeder
     public function run(): void
     {
         $url = rtrim(config('app.url'), '/');
-        $shots = fn (string $slug, int $count) => collect(range(1, $count))
+        $shots = fn (string $slug, int $count) => collect($count > 0 ? range(1, $count) : [])
             ->map(fn ($i) => sprintf('%s/images/projects/%s/%02d.webp', $url, $slug, $i))
             ->all();
 
