@@ -100,15 +100,19 @@ function toneOf(item: GlobeTestimonial, index: number): Tone {
   return item.tone ?? (((index % 5) + 1) as Tone);
 }
 
-// Pins closer than about half a degree share a spot: place them on a ring just wide enough to keep them apart.
+// Pins within a few degrees of each other would overlap on the globe: place each group on a ring just wide
+// enough to keep them apart.
+const CLUSTER_DEGREES = 4;
+
 function fanOut(items: GlobeTestimonial[]): [number, number][] {
-  const groups = new Map<string, number[]>();
+  const groups: { lat: number; lng: number; members: number[] }[] = [];
   items.forEach((item, i) => {
-    const key = `${Math.round(item.lat * 2)}:${Math.round(item.lng * 2)}`;
-    groups.set(key, [...(groups.get(key) ?? []), i]);
+    const group = groups.find((g) => Math.hypot(g.lat - item.lat, (g.lng - item.lng) * Math.cos((g.lat * Math.PI) / 180)) < CLUSTER_DEGREES);
+    if (group) group.members.push(i);
+    else groups.push({ lat: item.lat, lng: item.lng, members: [i] });
   });
   const offsets: [number, number][] = items.map(() => [0, 0]);
-  for (const members of groups.values()) {
+  for (const { members } of groups) {
     const n = members.length;
     if (n < 2) continue;
     const r = 0.58 / Math.sin(Math.PI / n);

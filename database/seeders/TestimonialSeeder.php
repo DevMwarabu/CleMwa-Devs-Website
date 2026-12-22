@@ -26,7 +26,10 @@ class TestimonialSeeder extends Seeder
                 'client_role' => 'Wines & spirits shop',
                 'project' => 'magdapos-cloud-system',
                 'client_image_url' => null,
-                'quote' => 'We run sales, stock and staff on MagdaPOS. Closing the day takes minutes now, and I can check how the shop is doing from my phone.',
+                'city' => 'Kericho',
+                'latitude' => -0.3689,
+                'longitude' => 35.2863,
+                'quote' => 'We run sales, stock and staff on MagdaPOS. Closing the day takes minutes now, and their 24/7 support is there whenever we need help, even late at night.',
             ],
             [
                 'client_name' => 'Luro.pro',
