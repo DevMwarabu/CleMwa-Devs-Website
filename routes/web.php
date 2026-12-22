@@ -11,18 +11,18 @@ Route::get('/', function () {
         'partners' => \App\Models\Partner::all(),
         'products' => \App\Models\FlagshipProduct::ordered(),
         'features' => \App\Models\Feature::orderBy('delay')->get(),
-        'projects' => \App\Models\Project::whereNotNull('slug')->orderByRaw('CASE WHEN delay > 0 THEN 0 ELSE 1 END')->orderBy('delay')->latest()->get(),
+        'projects' => \App\Models\Project::onSite()->whereNotNull('slug')->orderByRaw('CASE WHEN delay > 0 THEN 0 ELSE 1 END')->orderBy('delay')->latest()->get(),
         'processSteps' => \App\Models\ProcessStep::orderBy('step_number')->get(),
         'technologies' => \App\Models\Technology::orderBy('delay')->get(),
         'statistics' => \App\Models\Statistic::orderBy('delay')->take(4)->get(),
         'testimonials' => \App\Models\Testimonial::approved()->with('project:id,title,slug')->orderBy('delay')->latest()->get(),
-        'featuredProject' => \App\Models\Project::where('is_featured', true)->orderBy('delay')->first(),
+        'featuredProject' => \App\Models\Project::onSite()->where('is_featured', true)->orderBy('delay')->first(),
     ]);
 });
 
 Route::get('/quote', function () {
     return view('quote', [
-        'quoteProjects' => \App\Models\Project::where('requires_quote', true)->get()
+        'quoteProjects' => \App\Models\Project::onSite()->where('requires_quote', true)->get()
     ]);
 });
 

@@ -42,9 +42,17 @@ class ProjectController extends Controller
             $query->where('is_featured', true);
         }
 
+        // Which site it shows on
+        if ($request->query('site') === 'portfolio') {
+            $query->where('show_on_portfolio', true);
+        } elseif ($request->query('site') === 'clemwa') {
+            $query->where('show_on_site', true);
+        }
+
         $projects = $query->select(
             'id', 'title', 'slug', 'client_name', 'industry',
-            'project_type', 'status', 'is_featured', 'image_url',
+            'project_type', 'status', 'is_featured', 'show_on_site', 'show_on_portfolio',
+            'portfolio_featured', 'portfolio_order', 'image_url',
             'tags', 'technologies', 'completion_date', 'live_url', 'created_at'
         )
             ->orderBy('created_at', 'desc')
@@ -84,6 +92,10 @@ class ProjectController extends Controller
             'delay' => 'nullable|integer',
             'status' => 'nullable|string|max:50',
             'is_featured' => 'boolean',
+            'show_on_site' => 'boolean',
+            'show_on_portfolio' => 'boolean',
+            'portfolio_featured' => 'boolean',
+            'portfolio_order' => 'nullable|integer|min:0|max:9999',
             'completion_year' => 'nullable|string|max:10',
             'completion_date' => 'nullable|date',
             'live_url' => 'nullable|url|max:500',
@@ -149,6 +161,10 @@ class ProjectController extends Controller
             'delay' => 'nullable|integer',
             'status' => 'nullable|string|max:50',
             'is_featured' => 'boolean',
+            'show_on_site' => 'boolean',
+            'show_on_portfolio' => 'boolean',
+            'portfolio_featured' => 'boolean',
+            'portfolio_order' => 'nullable|integer|min:0|max:9999',
             'completion_year' => 'nullable|string|max:10',
             'completion_date' => 'nullable|date',
             'live_url' => 'nullable|string|max:500',

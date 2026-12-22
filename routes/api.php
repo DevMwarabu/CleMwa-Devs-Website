@@ -39,6 +39,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
+// Public feed for the personal portfolio site.
+Route::get('/portfolio/projects', \App\Http\Controllers\Api\PortfolioFeedController::class)->middleware('throttle:60,1');
+
 Route::middleware(['auth:sanctum', 'server.token'])->group(function () {
     Route::post('/agent/heartbeat', [AgentController::class, 'heartbeat']);
     Route::post('/agent/metrics', [AgentController::class, 'metrics']);

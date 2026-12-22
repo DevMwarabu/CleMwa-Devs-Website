@@ -14,12 +14,12 @@ class PortfolioController extends Controller
     public function index()
     {
         $settings = PortfolioSetting::first();
-        $projects = Project::whereNotNull('slug')
+        $projects = Project::onSite()->whereNotNull('slug')
             ->orderByRaw('CASE WHEN delay > 0 THEN 0 ELSE 1 END')
             ->orderBy('delay')
             ->orderByDesc('updated_at')
             ->get();
-        $featuredProjects = Project::where('is_featured', true)->orderBy('delay')->get();
+        $featuredProjects = Project::onSite()->where('is_featured', true)->orderBy('delay')->get();
         $technologies = Technology::orderBy('delay')->get()->unique('name');
         
         // Extract unique industries and project types from projects
@@ -40,9 +40,9 @@ class PortfolioController extends Controller
 
     public function show(string $slug)
     {
-        $project = Project::where('slug', $slug)->firstOrFail();
+        $project = Project::onSite()->where('slug', $slug)->firstOrFail();
         
-        $relatedProjects = Project::where('project_type', $project->project_type)
+        $relatedProjects = Project::onSite()->where('project_type', $project->project_type)
             ->where('id', '!=', $project->id)
             ->limit(3)
             ->get();
