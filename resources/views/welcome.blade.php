@@ -230,22 +230,18 @@
     </section>
     @endif
 
-    {{-- Testimonial --}}
-    @if($testimonial = $testimonials->first())
+    {{-- Testimonials --}}
+    @if($testimonials->isNotEmpty())
     <section class="pb-16 md:pb-20" data-reveal>
-        <figure class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
-            <blockquote class="text-lg md:text-xl font-medium tracking-tight text-slate-900 leading-snug">
-                &ldquo;{{ $testimonial->quote }}&rdquo;
-            </blockquote>
-            <figcaption class="mt-5 flex items-center justify-center gap-2.5 text-sm">
-                @if($testimonial->client_image_url)
-                <img src="{{ $src($testimonial->client_image_url) }}" alt="" class="h-7 w-7 rounded-full object-cover bg-slate-100" loading="lazy">
-                @endif
-                <span class="font-medium text-slate-900">{{ $testimonial->client_name }}</span>
-                <span class="text-slate-400">{{ $testimonial->client_role }}</span>
-            </figcaption>
-        </figure>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-testimonial-globe
+                 data-eyebrow="Clients"
+                 data-heading="What our clients say"
+                 data-items="{{ json_encode($testimonials->map->toGlobeItem()->values()) }}"
+                 class="min-h-[420px]"></div>
+        </div>
     </section>
+    @vite('resources/js/testimonials.tsx')
     @endif
 
     {{-- CTA --}}

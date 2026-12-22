@@ -48,7 +48,7 @@ class AboutController extends Controller
             'statistics' => Statistic::orderBy('delay')->get(),
             'partners' => Partner::all(),
             'technologies' => Technology::orderBy('delay')->get(),
-            'testimonials' => Testimonial::orderBy('delay')->get(),
+            'testimonials' => Testimonial::approved()->orderBy('delay')->get(),
         ]);
     }
 }

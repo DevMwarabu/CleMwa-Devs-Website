@@ -29,6 +29,7 @@ class RecentProductsSeeder extends Seeder
             [
                 'title' => 'Luro',
                 'slug' => 'luro',
+                'client' => 'Luro.pro',
                 'tagline' => 'Laundry, picked up and delivered.',
                 'summary' => "Laundry, picked up and delivered.\nFind a laundromat near you, book a pickup, track your order live, talk to your rider and pay in the app.",
                 'type' => 'Marketplace',
@@ -63,6 +64,7 @@ class RecentProductsSeeder extends Seeder
             [
                 'title' => 'Luro Ops',
                 'slug' => 'luro-ops',
+                'client' => 'Luro.pro',
                 'tagline' => 'Your whole laundromat in one app.',
                 'summary' => "Your whole laundromat in one app.\nOrders, team and money across every branch, for the riders, staff and managers who run Luro laundromats.",
                 'type' => 'Mobile App',
@@ -220,7 +222,7 @@ class RecentProductsSeeder extends Seeder
                     'live_url' => $app['url'],
                     'links' => $app['links'],
                     'platforms' => $app['platforms'],
-                    'client_name' => 'CleMwa Developers',
+                    'client_name' => $app['client'] ?? 'CleMwa Developers',
                     'status' => $app['live'] ? 'completed' : 'ongoing',
                     'is_featured' => true,
                     'requires_quote' => false,

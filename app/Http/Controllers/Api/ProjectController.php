@@ -48,7 +48,7 @@ class ProjectController extends Controller
             'tags', 'technologies', 'completion_date', 'live_url', 'created_at'
         )
             ->orderBy('created_at', 'desc')
-            ->paginate(15)
+            ->paginate(min(max((int) $request->query('per_page', 15), 1), 100))
             ->withQueryString();
 
         return response()->json($projects);

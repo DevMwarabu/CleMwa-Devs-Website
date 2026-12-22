@@ -27,6 +27,20 @@ export default {
                 sans: ['Inter', ...defaultTheme.fontFamily.sans],
             },
             colors: {
+                // Tokens for the testimonial globe (values in resources/css/app.css).
+                background: 'rgb(var(--tg-bg) / <alpha-value>)',
+                foreground: 'rgb(var(--tg-fg) / <alpha-value>)',
+                card: { DEFAULT: 'rgb(var(--tg-card) / <alpha-value>)', foreground: 'rgb(var(--tg-fg) / <alpha-value>)' },
+                muted: { DEFAULT: 'rgb(var(--tg-muted) / <alpha-value>)', foreground: 'rgb(var(--tg-muted-fg) / <alpha-value>)' },
+                border: 'rgb(var(--tg-border) / <alpha-value>)',
+                ring: 'rgb(var(--tg-ring) / <alpha-value>)',
+                chart: {
+                    1: 'rgb(var(--tg-chart-1) / <alpha-value>)',
+                    2: 'rgb(var(--tg-chart-2) / <alpha-value>)',
+                    3: 'rgb(var(--tg-chart-3) / <alpha-value>)',
+                    4: 'rgb(var(--tg-chart-4) / <alpha-value>)',
+                    5: 'rgb(var(--tg-chart-5) / <alpha-value>)',
+                },
                 // Primary - dark backgrounds
                 primary: {
                     400: '#1a1a2e',

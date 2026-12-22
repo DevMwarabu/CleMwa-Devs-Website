@@ -24,7 +24,7 @@ class ServicesController extends Controller
         $processSteps = ProcessStep::orderBy('step_number')->get();
         $technologies = Technology::orderBy('delay')->get()->unique('name');
         $industries = Industry::orderBy('order_column')->get();
-        $testimonials = Testimonial::orderBy('delay')->get();
+        $testimonials = Testimonial::approved()->orderBy('delay')->get();
         $faqs = Faq::orderBy('order_column')->get();
         $caseStudies = CaseStudy::orderBy('order_column')->get();
 

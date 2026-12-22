@@ -34,7 +34,7 @@ class PortfolioSeeder extends Seeder
                     'short_description' => 'Point of sale for shops, restaurants and bars, on every device.',
                     'project_type' => 'SaaS',
                     'industry' => 'Retail & Hospitality',
-                    'completion_year' => '2026',
+                    'completion_year' => '2023',
                     'live_url' => 'https://magdapos.com',
                     'platforms' => ['Web', 'Android', 'iOS', 'Windows', 'macOS'],
                     // MagdaPOS Worker phone app first, then the web and iPad screens.
@@ -193,7 +193,7 @@ class PortfolioSeeder extends Seeder
                     'project_type' => 'Web App',
                     'industry' => 'Social',
                     'completion_year' => '2026',
-                    'client_name' => 'CleMwa Developers',
+                    'client_name' => 'Breematch.com',
                     'live_url' => 'https://breematch.com',
                     'platforms' => ['Web'],
                     'gallery' => $shots('bree-match', 4),

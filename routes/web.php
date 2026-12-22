@@ -15,7 +15,7 @@ Route::get('/', function () {
         'processSteps' => \App\Models\ProcessStep::orderBy('step_number')->get(),
         'technologies' => \App\Models\Technology::orderBy('delay')->get(),
         'statistics' => \App\Models\Statistic::orderBy('delay')->take(4)->get(),
-        'testimonials' => \App\Models\Testimonial::latest()->take(3)->get(),
+        'testimonials' => \App\Models\Testimonial::approved()->with('project:id,title,slug')->orderBy('delay')->latest()->get(),
         'featuredProject' => \App\Models\Project::where('is_featured', true)->orderBy('delay')->first(),
     ]);
 });

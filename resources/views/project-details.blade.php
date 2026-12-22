@@ -223,16 +223,25 @@
                 </div>
                 @endif
 
-                @if($project->testimonial_quote)
+                @php
+                    $review = $project->testimonials()->approved()->orderBy('delay')->first();
+                    $quote = $review?->quote ?? $project->testimonial_quote;
+                    $photo = $review ? $review->client_image_url : $project->testimonial_photo_url;
+                    $who = $review?->client_name ?? $project->testimonial_name;
+                    $what = $review
+                        ? collect([$review->client_role, $review->company])->filter()->implode(', ')
+                        : collect([$project->testimonial_role, $project->testimonial_company])->filter()->implode(', ');
+                @endphp
+                @if($quote)
                 <figure class="rounded-2xl bg-slate-50 p-5">
-                    <blockquote class="text-sm text-slate-700 leading-relaxed">&ldquo;{{ $project->testimonial_quote }}&rdquo;</blockquote>
+                    <blockquote class="text-sm text-slate-700 leading-relaxed">&ldquo;{{ $quote }}&rdquo;</blockquote>
                     <figcaption class="mt-4 flex items-center gap-3 text-xs">
-                        @if($project->testimonial_photo_url)
-                        <img src="{{ $src($project->testimonial_photo_url) }}" alt="" class="h-8 w-8 rounded-full object-cover">
+                        @if($photo)
+                        <img src="{{ $src($photo) }}" alt="" class="h-8 w-8 rounded-full object-contain bg-white p-0.5 ring-1 ring-slate-200">
                         @endif
                         <div>
-                            <div class="font-medium text-slate-900">{{ $project->testimonial_name }}</div>
-                            <div class="text-slate-500">{{ collect([$project->testimonial_role, $project->testimonial_company])->filter()->implode(', ') }}</div>
+                            <div class="font-medium text-slate-900">{{ $who }}</div>
+                            <div class="text-slate-500">{{ $what }}</div>
                         </div>
                     </figcaption>
                 </figure>

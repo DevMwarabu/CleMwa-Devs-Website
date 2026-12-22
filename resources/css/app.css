@@ -2,6 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Testimonial globe tokens: light slate theme with the brand blues. */
+:root {
+    --tg-bg: 255 255 255;
+    --tg-fg: 15 23 42;
+    --tg-card: 255 255 255;
+    --tg-muted: 241 245 249;
+    --tg-muted-fg: 100 116 139;
+    --tg-border: 226 232 240;
+    --tg-ring: 148 163 184;
+    --tg-chart-1: 0 89 228;
+    --tg-chart-2: 0 197 252;
+    --tg-chart-3: 5 43 116;
+    --tg-chart-4: 245 158 11;
+    --tg-chart-5: 16 185 129;
+}
+
+[data-slot="testimonial-globe"] {
+    --background: rgb(var(--tg-bg));
+    --foreground: rgb(var(--tg-fg));
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+}
+
 /*
  * Minimal monochrome theme.
  * Some headings and icons come from admin-managed HTML that carries

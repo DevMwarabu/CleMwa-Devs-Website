@@ -23,4 +23,9 @@ class Project extends Model
         'links' => 'array',
         'platforms' => 'array',
     ];
+
+    public function testimonials(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Testimonial::class);
+    }
 }
