@@ -8,7 +8,7 @@ class AppsSolutionsController extends Controller
 {
     public function index()
     {
-        $solutions = FlagshipProduct::latest()->get();
+        $solutions = FlagshipProduct::ordered();
 
         return view('apps-solutions', compact('solutions'));
     }

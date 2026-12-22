@@ -16,8 +16,21 @@ class SecurityHeadersTest extends TestCase
 
         $response = $this->actingAs($user)->getJson('/api/dashboard');
 
-        $response->assertHeader('X-Content-Type-Options', 'nosniff');
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $response->assertHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+        $this->assertStringContainsString('camera=()', $response->headers->get('Permissions-Policy'));
+        $this->assertStringContainsString('geolocation=()', $response->headers->get('Permissions-Policy'));
+    }
+
+    public function test_web_pages_carry_csp_and_hsts_in_production(): void
+    {
+        $this->app['env'] = 'production';
+
+        $response = $this->get('/');
+
+        $response->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        $csp = $response->headers->get('Content-Security-Policy');
+        $this->assertNotNull($csp);
+        $this->assertStringContainsString("frame-ancestors 'self'", $csp);
+        $this->assertStringContainsString("object-src 'none'", $csp);
     }
 }

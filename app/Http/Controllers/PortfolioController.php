@@ -14,7 +14,11 @@ class PortfolioController extends Controller
     public function index()
     {
         $settings = PortfolioSetting::first();
-        $projects = Project::orderBy('delay')->get();
+        $projects = Project::whereNotNull('slug')
+            ->orderByRaw('CASE WHEN delay > 0 THEN 0 ELSE 1 END')
+            ->orderBy('delay')
+            ->orderByDesc('updated_at')
+            ->get();
         $featuredProjects = Project::where('is_featured', true)->orderBy('delay')->get();
         $technologies = Technology::orderBy('delay')->get()->unique('name');
         

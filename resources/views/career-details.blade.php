@@ -3,8 +3,8 @@
     <x-slot name="meta_description">{{ Str::limit(strip_tags($job->description ?? ''), 160) }}</x-slot>
 
     {{-- ===================== HERO ===================== --}}
-    <section class="pt-32 pb-16 lg:pt-40 bg-white">
-        <div class="container mx-auto px-4 max-w-4xl">
+    <section class="pt-8 pb-10 md:pt-12 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav class="flex mb-8 text-sm text-slate-400" aria-label="Breadcrumb">
                 <ol class="inline-flex items-center space-x-1 md:space-x-3 flex-wrap gap-y-1">
                     <li class="inline-flex items-center">
@@ -31,7 +31,7 @@
             </div>
             @endif
 
-            <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-6 leading-tight">
+            <h1 class="text-2xl md:text-3xl font-semibold tracking-tight text-slate-900 mb-6 leading-tight">
                 {{ $job->title }}
             </h1>
 
@@ -54,17 +54,17 @@
     </section>
 
     {{-- ===================== CONTENT ===================== --}}
-    <section class="pb-24 px-4 bg-white">
+    <section class="pb-16 px-4 bg-white">
         <div class="container mx-auto max-w-4xl">
             @if($job->description)
-            <div class="text-slate-600 leading-relaxed mb-12 [&_a]:text-accent-600 [&_h2]:text-slate-900 [&_h2]:font-bold [&_h3]:text-slate-900 [&_h3]:font-bold [&_strong]:text-slate-800">
+            <div class="text-slate-600 leading-relaxed mb-12 [&_a]:text-accent-600 [&_h2]:text-slate-900 [&_h2]:font-semibold [&_h3]:text-slate-900 [&_h3]:font-semibold [&_strong]:text-slate-800">
                 {!! $job->description !!}
             </div>
             @endif
 
             @if($job->requirements && count($job->requirements) > 0)
             <div class="mb-12">
-                <h3 class="text-xl font-bold text-slate-900 mb-4">Requirements</h3>
+                <h3 class="text-xl font-semibold text-slate-900 mb-4">Requirements</h3>
                 <ul class="space-y-3">
                     @foreach($job->requirements as $requirement)
                     <li class="flex items-start gap-3 text-slate-600">
@@ -78,7 +78,7 @@
 
             @if($job->responsibilities)
             <div class="mb-12">
-                <h3 class="text-xl font-bold text-slate-900 mb-4">Responsibilities</h3>
+                <h3 class="text-xl font-semibold text-slate-900 mb-4">Responsibilities</h3>
                 <div class="text-slate-600 leading-relaxed">
                     {!! nl2br(e($job->responsibilities)) !!}
                 </div>
@@ -86,7 +86,7 @@
             @endif
 
             <div class="p-8 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                <h3 class="text-xl font-bold text-slate-900 mb-3">Ready to apply?</h3>
+                <h3 class="text-xl font-semibold text-slate-900 mb-3">Ready to apply?</h3>
                 <p class="text-slate-500 mb-6">Send us your details and we'll get back to you about next steps.</p>
                 <a href="/contact?subject={{ urlencode('Application: '.$job->title) }}" class="inline-block px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-md transition-colors">
                     Apply Now
@@ -97,14 +97,14 @@
 
     {{-- ===================== RELATED ROLES ===================== --}}
     @if($relatedJobs->count() > 0)
-    <section class="py-24 bg-slate-50 border-t border-slate-200">
-        <div class="container mx-auto px-4 max-w-4xl">
-            <h3 class="text-2xl md:text-3xl font-bold text-slate-900 mb-10">Other Open Roles</h3>
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-2xl md:text-3xl font-semibold text-slate-900 mb-10 tracking-tight">Other Open Roles</h3>
             <div class="space-y-4">
                 @foreach($relatedJobs as $related)
-                <a href="/careers/{{ $related->slug }}" class="group flex items-center justify-between gap-4 p-6 rounded-xl bg-white border border-slate-200 hover:border-slate-300 transition-colors">
+                <a href="/careers/{{ $related->slug }}" class="group flex items-center justify-between gap-4 p-6 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 transition-colors">
                     <div>
-                        <h4 class="text-lg font-bold text-slate-900">{{ $related->title }}</h4>
+                        <h4 class="text-lg font-semibold text-slate-900">{{ $related->title }}</h4>
                         <span class="text-sm text-slate-500">{{ $related->location }}</span>
                     </div>
                     <i class="fa-solid fa-arrow-right text-slate-400 group-hover:text-accent-500 transition-colors"></i>

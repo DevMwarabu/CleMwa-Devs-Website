@@ -1,3 +1,117 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Minimal monochrome theme.
+ * Some headings and icons come from admin-managed HTML that carries
+ * colour utility classes (e.g. text-sky-500). Neutralise them on the
+ * public site so every page stays in the slate palette.
+ */
+@layer utilities {
+    main h1 span[class*="text-"],
+    main h2 span[class*="text-"] {
+        color: #94a3b8 !important;
+        background-image: none !important;
+        -webkit-text-fill-color: currentColor;
+    }
+
+    main [class*="text-sky-"],
+    main [class*="text-violet-"],
+    main [class*="text-indigo-"],
+    main [class*="text-blue-"],
+    main [class*="text-fuchsia-"],
+    main [class*="text-teal-"],
+    main [class*="text-orange-"],
+    main [class*="text-pink-"],
+    main [class*="text-purple-"],
+    main [class*="text-rose-"] {
+        color: #334155 !important;
+    }
+
+    main [class*="bg-sky-"],
+    main [class*="bg-violet-"],
+    main [class*="bg-indigo-"],
+    main [class*="bg-blue-"],
+    main [class*="bg-fuchsia-"],
+    main [class*="bg-teal-"],
+    main [class*="bg-orange-"],
+    main [class*="bg-pink-"],
+    main [class*="bg-purple-"],
+    main [class*="bg-rose-"] {
+        background-color: #f1f5f9 !important;
+    }
+}
+
+/* ── Motion (public site) ─────────────────────────────────────────────── */
+@layer components {
+    .reveal-ready [data-reveal] {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+            opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(var(--i, 0) * 70ms);
+    }
+    .reveal-ready [data-reveal].is-in {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Hero headline: words rise in on load */
+    .hero-word {
+        display: inline-block;
+        animation: hero-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+    }
+    .hero-fade {
+        animation: hero-fade 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: var(--d, 0ms);
+    }
+
+    /* Showcase frame flattens as it scrolls into view */
+    [data-tilt] {
+        --tilt: 1;
+        transform: perspective(1400px) rotateX(calc(var(--tilt) * 14deg)) scale(calc(1 - var(--tilt) * 0.06));
+        transform-origin: 50% 0%;
+        transition: transform 120ms linear;
+        will-change: transform;
+    }
+
+    /* Process line draws itself when revealed */
+    .process-line {
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 1400ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+    }
+    .is-in .process-line,
+    html:not(.reveal-ready) .process-line {
+        transform: scaleX(1);
+    }
+
+    .dot-grid {
+        background-image: radial-gradient(circle at 1px 1px, rgb(15 23 42 / 0.09) 1px, transparent 0);
+        background-size: 22px 22px;
+        mask-image: radial-gradient(ellipse 60% 55% at 50% 40%, black 30%, transparent 75%);
+        -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 40%, black 30%, transparent 75%);
+    }
+}
+
+@keyframes hero-rise {
+    from { opacity: 0; transform: translateY(0.4em); filter: blur(6px); }
+    to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes hero-fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-word, .hero-fade { animation: none; }
+    [data-tilt] { transform: none; }
+    .process-line { transform: none; transition: none; }
+}
+
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

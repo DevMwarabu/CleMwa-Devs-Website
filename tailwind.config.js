@@ -24,7 +24,7 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Inter', ...defaultTheme.fontFamily.sans],
             },
             colors: {
                 // Primary - dark backgrounds
@@ -33,25 +33,31 @@ export default {
                     500: '#0B0B0F',
                     600: '#050507',
                 },
-                // Accent - blue/cyan brand color
+                // Accent - monochrome (minimal redesign): buttons/links render in slate
                 accent: {
-                    300: '#93c5fd',
-                    400: '#60a5fa',
-                    500: '#3b82f6',
-                    600: '#2563eb',
+                    300: '#cbd5e1',
+                    400: '#64748b',
+                    500: '#0f172a',
+                    600: '#334155',
+                    700: '#0f172a',
                 },
-                // Accent2 - violet/purple secondary
+                // Accent2 - monochrome secondary
                 accent2: {
-                    300: '#c4b5fd',
-                    400: '#a78bfa',
-                    500: '#7c3aed',
-                    600: '#6d28d9',
+                    300: '#cbd5e1',
+                    400: '#94a3b8',
+                    500: '#334155',
+                    600: '#1e293b',
                 },
             },
             animation: {
                 aurora: 'aurora 15s ease-in-out infinite alternate',
+                logos: 'logos 30s linear infinite',
             },
             keyframes: {
+                logos: {
+                    '0%': { transform: 'translateX(0)' },
+                    '100%': { transform: 'translateX(-50%)' },
+                },
                 aurora: {
                     '0%': { transform: 'translate(0%, 0%) scale(1)', opacity: '0.2' },
                     '33%': { transform: 'translate(5%, -5%) scale(1.1)', opacity: '0.3' },

@@ -21,5 +21,6 @@ class Project extends Model
         'is_featured' => 'boolean',
         'completion_date' => 'date',
         'links' => 'array',
+        'platforms' => 'array',
     ];
 }

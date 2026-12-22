@@ -12,7 +12,8 @@
         <link rel="canonical" href="{{ url()->current() }}">
 
         <!-- Favicon -->
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+        <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
         <link rel="alternate icon" href="/favicon.ico">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -29,6 +30,7 @@
 
         <!-- Fonts Preconnect -->
         <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600&display=swap" rel="stylesheet">
         
         <!-- Livewire Styles -->
         @livewireStyles
@@ -63,13 +65,12 @@
 
         <!-- Minimal Navigation -->
         <header class="fixed top-0 w-full z-50 transition-all duration-300 no-print bg-white/90 backdrop-blur-sm border-b border-slate-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-20">
                     <!-- Logo -->
                     <div class="flex-shrink-0">
                         <a href="/" class="flex items-center gap-2">
-                            <img src="/favicon.svg" alt="CleMwa Developers" class="w-8 h-8 rounded-sm">
-                            <span class="font-heading font-bold text-lg text-slate-900 tracking-tight print-text-black">CleMwa<span class="text-slate-400 print-text-black">Devs</span></span>
+                            <img src="/images/brand/clemwa-logo.png" alt="CleMwa Developers" class="h-8 w-auto" width="720" height="163">
                         </a>
                     </div>
 
@@ -77,7 +78,7 @@
                     <nav class="flex items-center space-x-6">
                         <a href="/" class="text-slate-600 hover:text-slate-900 text-sm font-medium transition-colors hidden sm:block">Home</a>
                         <a href="/contact" class="text-slate-600 hover:text-slate-900 text-sm font-medium transition-colors hidden sm:block">Contact</a>
-                        <a href="/" class="flex items-center gap-2 text-accent-600 hover:text-accent-700 text-sm font-semibold transition-colors bg-accent-500/10 hover:bg-accent-500/20 px-4 py-2 rounded-md">
+                        <a href="/" class="flex items-center gap-2 text-accent-600 hover:text-accent-700 text-sm font-semibold transition-colors bg-accent-500/10 hover:bg-accent-500/20 px-4 py-2 rounded-full">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                             </svg>

@@ -1,16 +1,15 @@
-<header class="fixed inset-x-0 top-3 z-50 px-4" x-data="{ mobileMenuOpen: false }">
-    <div class="max-w-7xl mx-auto relative">
-        <div class="flex items-center justify-between h-[4.25rem] px-4 sm:px-6 rounded-full border border-slate-200 bg-white/90 backdrop-blur-xl shadow-sm">
+<header class="fixed inset-x-0 top-0 z-50 border-b border-slate-100 bg-white/80 backdrop-blur-md" x-data="{ mobileMenuOpen: false }">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="flex items-center justify-between h-16">
             <!-- Logo -->
             <div class="flex-shrink-0">
                 <a href="/" class="flex items-center gap-2">
-                    <img src="/favicon.svg" alt="CleMwa Developers" class="w-9 h-9 rounded-sm">
-                    <span class="font-heading font-bold text-xl text-slate-900 tracking-tight">CleMwa<span class="text-slate-400">Devs</span></span>
+                    <img src="/images/brand/clemwa-logo.png" alt="CleMwa Developers" class="h-8 w-auto" width="720" height="163">
                 </a>
             </div>
 
             <!-- Desktop Menu -->
-            <nav class="hidden lg:flex space-x-8">
+            <nav class="hidden lg:flex items-center gap-8">
                 @php
                     $links = [
                         ['name' => 'Home', 'url' => '/'],
@@ -22,7 +21,8 @@
                     ];
                 @endphp
                 @foreach($links as $link)
-                    <a href="{{ $link['url'] }}" class="text-slate-600 hover:text-accent-600 transition-colors text-sm font-medium">
+                    @php($active = $link['url'] === '/' ? request()->is('/') : request()->is(ltrim($link['url'], '/').'*'))
+                    <a href="{{ $link['url'] }}" class="text-sm transition-colors {{ $active ? 'text-slate-900 font-medium' : 'text-slate-500 hover:text-slate-900' }}">
                         {{ $link['name'] }}
                     </a>
                 @endforeach
@@ -30,7 +30,7 @@
 
             <!-- CTA -->
             <div class="hidden lg:flex items-center space-x-4">
-                <a href="/quote" class="bg-accent-500 text-white hover:bg-accent-600 px-5 py-2.5 rounded-full text-sm font-semibold transition-colors">
+                <a href="/quote" class="bg-slate-900 text-white hover:bg-slate-700 px-4 h-9 inline-flex items-center rounded-full text-sm font-medium transition-colors">
                     Request Quote
                 </a>
             </div>
@@ -57,7 +57,7 @@
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100 translate-y-0"
          x-transition:leave-end="opacity-0 -translate-y-2"
-         class="absolute top-full left-0 right-0 mt-3 lg:hidden bg-white border border-slate-200 rounded-2xl shadow-xl" style="display: none;">
+         class="absolute top-full left-0 right-0 lg:hidden bg-white border-b border-slate-100 shadow-sm" style="display: none;">
         <div class="p-4 space-y-1">
             @foreach($links as $link)
                 <a href="{{ $link['url'] }}" class="block px-3 py-3 rounded-md text-base font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50">
@@ -65,7 +65,7 @@
                 </a>
             @endforeach
             <div class="pt-4 flex flex-col gap-3">
-                <a href="/quote" class="block text-center px-3 py-3 rounded-full text-base font-semibold text-white bg-accent-500 hover:bg-accent-600">
+                <a href="/quote" class="block text-center px-3 py-3 rounded-full text-base font-medium text-white bg-slate-900 hover:bg-slate-700">
                     Request Quote
                 </a>
             </div>
