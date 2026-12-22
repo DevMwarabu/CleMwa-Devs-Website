@@ -1,7 +1,7 @@
 <x-layouts.legal title="Terms of Service - CleMwa Developers" description="Our Terms of Service govern your use of CleMwa Developers' products and services.">
     <!-- Hero Section -->
     <div class="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 text-center pt-8 pb-16 md:pt-16 md:pb-24 border-b border-slate-200">
-        <h1 class="text-[32px] md:text-[48px] font-bold text-slate-900 mb-4 leading-tight">Terms of Service</h1>
+        <h1 class="text-[32px] md:text-[48px] font-semibold text-slate-900 mb-4 leading-tight">Terms of Service</h1>
         <p class="text-[18px] md:text-[20px] text-slate-500 mb-10">Please read these terms carefully before using our services.</p>
         
         <p class="text-[16px] md:text-[18px] text-slate-600 max-w-[800px] mx-auto mb-12 leading-[1.8]">
@@ -45,7 +45,7 @@
             <!-- Sticky TOC (Sidebar) -->
             <div class="lg:w-72 flex-shrink-0 no-print">
                 <div class="sticky top-32 max-h-[calc(100vh-10rem)] overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">
-                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-6">Contents</h3>
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-6">Contents</h3>
                     
                     <!-- Mobile TOC Toggle -->
                     <button @click="mobileTocOpen = !mobileTocOpen" class="lg:hidden w-full flex items-center justify-between bg-white px-4 py-3 rounded-md text-sm font-medium text-slate-900 border border-slate-300 mb-4">
@@ -603,24 +603,24 @@
 
                     <!-- Contact Card -->
                     <div class="bg-slate-50 border border-slate-200 rounded-lg p-8 md:p-12 text-center mt-16 no-print">
-                        <h3 class="!mt-0 !mb-4 text-[32px] font-bold text-slate-900">Have a Question?</h3>
+                        <h3 class="!mt-0 !mb-4 text-[32px] font-semibold text-slate-900">Have a Question?</h3>
                         <p class="text-slate-600 text-[18px] mb-8 leading-[1.6]">
                             If you have any questions regarding these Terms of Service, please reach out to our legal team.
                         </p>
                         
                         <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-10 text-left">
                             <div>
-                                <span class="block text-slate-400 uppercase tracking-wider text-xs font-bold mb-1">Legal Inquiries</span>
+                                <span class="block text-slate-400 uppercase tracking-wider text-xs font-semibold mb-1">Legal Inquiries</span>
                                 <a href="mailto:legal@clemwadevelopers.com" class="text-accent-500 font-medium hover:underline text-[16px]">legal@clemwadevelopers.com</a>
                             </div>
                             <div class="hidden md:block w-px h-10 bg-slate-200"></div>
                             <div>
-                                <span class="block text-slate-400 uppercase tracking-wider text-xs font-bold mb-1">General Support</span>
+                                <span class="block text-slate-400 uppercase tracking-wider text-xs font-semibold mb-1">General Support</span>
                                 <a href="mailto:support@clemwadevelopers.com" class="text-accent-500 font-medium hover:underline text-[16px]">support@clemwadevelopers.com</a>
                             </div>
                         </div>
                         
-                        <a href="/contact" class="inline-block bg-slate-900 text-white font-semibold px-8 py-4 rounded-md hover:bg-slate-700 transition-colors text-[16px]">
+                        <a href="/contact" class="inline-block bg-slate-900 text-white font-semibold px-8 py-4 rounded-full hover:bg-slate-700 transition-colors text-[16px]">
                             Contact Us
                         </a>
                     </div>

@@ -1,0 +1,1 @@
+<svg {{ $attributes->merge(['class' => 'w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5']) }} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>

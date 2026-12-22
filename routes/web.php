@@ -9,9 +9,9 @@ Route::get('/', function () {
     return view('welcome', [
         'services' => \App\Models\Service::orderBy('delay')->take(3)->get(),
         'partners' => \App\Models\Partner::all(),
-        'products' => \App\Models\FlagshipProduct::all(),
+        'products' => \App\Models\FlagshipProduct::ordered(),
         'features' => \App\Models\Feature::orderBy('delay')->get(),
-        'projects' => \App\Models\Project::orderBy('delay')->take(4)->get(),
+        'projects' => \App\Models\Project::whereNotNull('slug')->orderByRaw('CASE WHEN delay > 0 THEN 0 ELSE 1 END')->orderBy('delay')->latest()->get(),
         'processSteps' => \App\Models\ProcessStep::orderBy('step_number')->get(),
         'technologies' => \App\Models\Technology::orderBy('delay')->get(),
         'statistics' => \App\Models\Statistic::orderBy('delay')->take(4)->get(),
@@ -39,7 +39,7 @@ Route::get('/projects/{slug}', [PortfolioController::class, 'show']);
 
 use App\Http\Controllers\ProductController;
 
-Route::get('/products', [ProductController::class, 'index']);
+Route::redirect('/products', '/apps-solutions', 301);
 Route::get('/products/{slug}', [ProductController::class, 'show']);
 Route::get('/apps-solutions', [AppsSolutionsController::class, 'index'])->name('apps-solutions.index');
 

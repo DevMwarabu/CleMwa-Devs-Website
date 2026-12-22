@@ -11,12 +11,14 @@
         <meta name="description" content="We build secure, scalable and intelligent software solutions that transform businesses.">
 
         <!-- Favicon -->
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+        <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
         <link rel="alternate icon" href="/favicon.ico">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
         <!-- Fonts Preconnect -->
         <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600&display=swap" rel="stylesheet">
         
         <!-- Livewire Styles -->
         @livewireStyles
@@ -31,6 +33,24 @@
         <!-- FontAwesome -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
         
+        <style>[x-cloak]{display:none !important}</style>
+        <script>
+            // Paged, filterable list for Alpine: items = one key (or list of keys) per card.
+            window.pagedList = function (items, per) {
+                return {
+                    items: items, per: per || 9, filter: 'all', page: 1,
+                    get matches() { return this.items.map((t, i) => i).filter(i => { const v = this.items[i]; return this.filter === 'all' || (Array.isArray(v) ? v.includes(this.filter) : v === this.filter); }); },
+                    get pages() { return Math.max(1, Math.ceil(this.matches.length / this.per)); },
+                    show(i) { const pos = this.matches.indexOf(i); return pos >= 0 && Math.floor(pos / this.per) === this.page - 1; },
+                    setFilter(f) { this.filter = f; this.page = 1; },
+                    go(n) {
+                        if (n < 1 || n > this.pages || n === this.page) return;
+                        this.page = n;
+                        const top = this.$refs.top; if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    },
+                };
+            };
+        </script>
     </head>
     <body class="bg-white text-slate-900 font-sans antialiased selection:bg-accent-500 selection:text-white min-h-screen flex flex-col relative overflow-x-hidden">
         @include('partials.gtm-body')

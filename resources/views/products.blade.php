@@ -3,8 +3,8 @@
     <x-slot name="meta_description">{{ $settings->seo_description ?? 'Explore CleMwa Developers software products — ERP systems, POS solutions, school management, HR platforms and more.' }}</x-slot>
 
     {{-- ===================== HERO ===================== --}}
-    <section class="pt-32 pb-20 lg:pt-40 lg:pb-28 bg-white">
-        <div class="container mx-auto px-4 text-center max-w-4xl">
+    <section class="pt-10 pb-20 md:pt-16 md:pb-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-4xl">
             {{-- Breadcrumb --}}
             <nav class="flex justify-center mb-8 text-sm text-slate-400" aria-label="Breadcrumb">
                 <ol class="inline-flex items-center space-x-1 md:space-x-3">
@@ -26,7 +26,7 @@
                 Software Products
             </div>
 
-            <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 mb-6 leading-tight">
+            <h1 class="text-4xl md:text-6xl font-semibold tracking-tight text-slate-900 mb-6 leading-tight">
                 {!! $settings->hero_title ?? 'Powerful Software <span class="text-accent-600">For Every Business</span>' !!}
             </h1>
 
@@ -35,10 +35,10 @@
             </p>
 
             <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="/contact" class="px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-md transition-colors">
+                <a href="/contact" class="px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-colors">
                     Request Demo
                 </a>
-                <a href="/contact" class="px-8 py-4 bg-white border border-slate-300 hover:bg-slate-50 text-slate-900 font-semibold rounded-md transition-colors">
+                <a href="/contact" class="px-8 py-4 bg-white border border-slate-300 hover:bg-slate-50 text-slate-900 font-semibold rounded-full transition-colors">
                     Contact Sales
                 </a>
             </div>
@@ -48,10 +48,10 @@
     {{-- ===================== FEATURED PRODUCTS ===================== --}}
     @if($featuredProducts->count() > 0)
     <section class="py-24 bg-slate-50 border-t border-slate-200">
-        <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-bold tracking-widest text-accent-600 uppercase mb-3">Flagship Products</h2>
-                <h3 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6">Featured Solutions</h3>
+                <h2 class="text-xs font-medium uppercase tracking-[0.2em] text-slate-400 mb-3">Flagship Products</h2>
+                <h3 class="text-3xl md:text-5xl font-semibold text-slate-900 mb-6 tracking-tight">Featured Solutions</h3>
                 <p class="text-lg text-slate-500">Our most powerful and widely-deployed enterprise software systems.</p>
             </div>
 
@@ -61,14 +61,14 @@
                     {{-- Cover Image --}}
                     <div class="aspect-[16/9] relative overflow-hidden bg-slate-100">
                         @if($product->cover_image_url)
-                            <img src="{{ Str::startsWith($product->cover_image_url, 'http') ? $product->cover_image_url : Storage::url($product->cover_image_url) }}" alt="{{ $product->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <img src="{{ Str::startsWith($product->cover_image_url, 'http') ? $product->cover_image_url : Storage::url($product->cover_image_url) }}" alt="{{ $product->title }}" class="w-full h-full object-contain p-8 sm:p-10 group-hover:scale-[1.04] transition-transform duration-700">
                         @else
                             <div class="w-full h-full bg-slate-100 flex items-center justify-center">
-                                <span class="text-4xl font-bold text-slate-300">{{ strtoupper(substr($product->title, 0, 2)) }}</span>
+                                <span class="text-4xl font-semibold text-slate-300">{{ strtoupper(substr($product->title, 0, 2)) }}</span>
                             </div>
                         @endif
                         @if($product->logo_url)
-                        <div class="absolute bottom-4 left-4 w-12 h-12 rounded-lg bg-white flex items-center justify-center shadow-md border border-slate-200 overflow-hidden">
+                        <div class="absolute bottom-4 left-4 w-12 h-12 rounded-lg bg-white flex items-center justify-center border border-slate-200 overflow-hidden">
                             <img src="{{ Str::startsWith($product->logo_url, 'http') ? $product->logo_url : Storage::url($product->logo_url) }}" alt="{{ $product->title }} logo" class="w-10 h-10 object-contain">
                         </div>
                         @endif
@@ -83,7 +83,7 @@
                             @endif
                         </div>
 
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">{{ $product->title }}</h4>
+                        <h4 class="text-xl font-semibold text-slate-900 mb-2">{{ $product->title }}</h4>
                         <p class="text-sm text-slate-500 line-clamp-2 mb-5 flex-grow">{{ $product->short_description }}</p>
 
                         {{-- Platforms --}}
@@ -109,18 +109,18 @@
 
     {{-- ===================== ALL PRODUCTS GRID ===================== --}}
     <section class="py-24 bg-white border-t border-slate-200" x-data="{ activeFilter: 'all', search: '' }">
-        <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-8">
                 <div class="max-w-2xl">
-                    <h2 class="text-xs font-bold tracking-widest text-accent-600 uppercase mb-3">Full Catalog</h2>
-                    <h3 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4">All Products</h3>
+                    <h2 class="text-xs font-medium uppercase tracking-[0.2em] text-slate-400 mb-3">Full Catalog</h2>
+                    <h3 class="text-3xl md:text-5xl font-semibold text-slate-900 mb-4 tracking-tight">All Products</h3>
                     <p class="text-lg text-slate-500">Find the right solution for your business needs.</p>
                 </div>
 
                 {{-- Search --}}
                 <div class="relative w-full md:w-80">
                     <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input x-model="search" type="text" placeholder="Search products…" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-md text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:border-accent-500 transition-colors">
+                    <input x-model="search" type="text" placeholder="Search products…" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:border-accent-500 transition-colors">
                 </div>
             </div>
 
@@ -147,10 +147,10 @@
                         {{-- Logo + Cover --}}
                         <div class="aspect-[4/3] relative overflow-hidden rounded-lg bg-slate-100 mb-4 border border-slate-200">
                             @if($product->cover_image_url)
-                                <img src="{{ Str::startsWith($product->cover_image_url, 'http') ? $product->cover_image_url : Storage::url($product->cover_image_url) }}" alt="{{ $product->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy">
+                                <img src="{{ Str::startsWith($product->cover_image_url, 'http') ? $product->cover_image_url : Storage::url($product->cover_image_url) }}" alt="{{ $product->title }}" class="w-full h-full object-contain p-8 sm:p-10 group-hover:scale-[1.04] transition-transform duration-700" loading="lazy">
                             @else
                                 <div class="w-full h-full bg-slate-100 flex items-center justify-center">
-                                    <span class="text-3xl font-bold text-slate-300">{{ strtoupper(substr($product->title, 0, 2)) }}</span>
+                                    <span class="text-3xl font-semibold text-slate-300">{{ strtoupper(substr($product->title, 0, 2)) }}</span>
                                 </div>
                             @endif
                             @if($product->logo_url)
@@ -163,12 +163,12 @@
                         {{-- Meta --}}
                         <div class="flex flex-col flex-grow">
                             <div class="flex items-center justify-between mb-1.5">
-                                <span class="text-[10px] font-bold text-accent-600 uppercase tracking-widest">{{ $product->category }}</span>
+                                <span class="text-[10px] font-semibold text-accent-600 uppercase tracking-widest">{{ $product->category }}</span>
                                 @if($product->version)
                                 <span class="text-[10px] text-slate-400 font-mono">v{{ $product->version }}</span>
                                 @endif
                             </div>
-                            <h4 class="text-base font-bold text-slate-900 mb-1">{{ $product->title }}</h4>
+                            <h4 class="text-base font-semibold text-slate-900 mb-1">{{ $product->title }}</h4>
                             <p class="text-xs text-slate-500 line-clamp-2">{{ $product->short_description }}</p>
 
                             {{-- Rating --}}
@@ -190,24 +190,24 @@
 
     {{-- ===================== CTA ===================== --}}
     <section class="py-24 bg-accent-500">
-        <div class="container mx-auto px-4 text-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white text-xs font-semibold tracking-widest uppercase mb-8">
                 Get Started Today
             </div>
-            <h2 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <h2 class="text-4xl md:text-6xl font-semibold text-white mb-6 leading-tight tracking-tight">
                 {!! $settings->cta_heading ?? 'Ready to Transform Your Business?' !!}
             </h2>
             <p class="text-xl text-white/80 mb-12 max-w-2xl mx-auto leading-relaxed">
                 {{ $settings->cta_description ?? 'Get a personalised demo of any of our products and see how CleMwa Developers can help you solve real business challenges.' }}
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="/contact" class="px-10 py-4 bg-white text-accent-600 font-semibold rounded-md transition-colors text-lg w-full sm:w-auto">
+                <a href="/contact" class="px-10 py-4 bg-white text-accent-600 font-medium rounded-full transition-colors text-lg w-full sm:w-auto">
                     Request Demo
                 </a>
-                <a href="/contact" class="px-10 py-4 bg-transparent border border-white/40 hover:bg-white/10 text-white font-semibold rounded-md transition-colors text-lg w-full sm:w-auto">
+                <a href="/contact" class="px-10 py-4 bg-transparent border border-white/40 hover:bg-white/10 text-white font-medium rounded-full transition-colors text-lg w-full sm:w-auto">
                     Contact Sales
                 </a>
-                <a href="/quote" class="px-10 py-4 bg-transparent border border-white/40 hover:bg-white/10 text-white font-semibold rounded-md transition-colors text-lg w-full sm:w-auto">
+                <a href="/quote" class="px-10 py-4 bg-transparent border border-white/40 hover:bg-white/10 text-white font-medium rounded-full transition-colors text-lg w-full sm:w-auto">
                     Get Started
                 </a>
             </div>
