@@ -36,6 +36,10 @@ class TestimonialSeeder extends Seeder
                 'client_role' => 'Owner',
                 'project' => 'luro',
                 'client_image_url' => '/images/products/luro.webp',
+                'city' => 'Australia',
+                'country' => 'AU',
+                'latitude' => -25.2744,
+                'longitude' => 133.7751,
                 'quote' => 'CleMwa built Luro with us from the first sketch to the apps our customers and cleaners use every day. They understood how the business works and kept improving it as we grew.',
             ],
             [
@@ -50,6 +54,10 @@ class TestimonialSeeder extends Seeder
                 'client_role' => 'Dating platform',
                 'project' => 'bree-match',
                 'client_image_url' => '/images/clients/bree-match.svg',
+                'city' => 'United Kingdom',
+                'country' => 'GB',
+                'latitude' => 52.3555,
+                'longitude' => -1.1743,
                 'quote' => 'CleMwa took Bree Match from an idea to a live platform. Clear updates every week, and they stayed with us after launch.',
             ],
             [
