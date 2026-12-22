@@ -41,6 +41,8 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:lo
 
 // Public feed for the personal portfolio site.
 Route::get('/portfolio/projects', \App\Http\Controllers\Api\PortfolioFeedController::class)->middleware('throttle:60,1');
+Route::get('/portfolio/notes', [\App\Http\Controllers\Api\VisitorNoteController::class, 'public'])->middleware('throttle:60,1');
+Route::post('/portfolio/notes', [\App\Http\Controllers\Api\VisitorNoteController::class, 'submit'])->middleware('throttle:visitor-notes');
 
 Route::middleware(['auth:sanctum', 'server.token'])->group(function () {
     Route::post('/agent/heartbeat', [AgentController::class, 'heartbeat']);
@@ -87,6 +89,11 @@ Route::middleware(['auth:sanctum', 'user.token'])->group(function () {
     Route::get('/testimonials/{testimonial}', [TestimonialController::class, 'show']);
     Route::put('/testimonials/{testimonial}', [TestimonialController::class, 'update']);
     Route::delete('/testimonials/{testimonial}', [TestimonialController::class, 'destroy']);
+
+    // Notes visitors pin on the portfolio calendar
+    Route::get('/visitor-notes', [\App\Http\Controllers\Api\VisitorNoteController::class, 'index']);
+    Route::put('/visitor-notes/{visitorNote}', [\App\Http\Controllers\Api\VisitorNoteController::class, 'update']);
+    Route::delete('/visitor-notes/{visitorNote}', [\App\Http\Controllers\Api\VisitorNoteController::class, 'destroy']);
 
     // Flagship Products — full CRUD
     Route::get('/products', [FlagshipProductController::class, 'index']);

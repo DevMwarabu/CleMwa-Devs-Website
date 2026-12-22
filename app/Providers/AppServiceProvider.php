@@ -29,6 +29,15 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
 
+        // Portfolio calendar notes: a few per visitor per hour, and a daily cap overall.
+        RateLimiter::for('visitor-notes', function (Request $request) {
+            return [
+                Limit::perMinute(2)->by('vn-m|'.$request->ip()),
+                Limit::perHour(6)->by('vn-h|'.$request->ip()),
+                Limit::perDay(200)->by('vn-all'),
+            ];
+        });
+
         RateLimiter::for('login', function (Request $request) {
             return Limit::perMinute(5)->by($request->ip() . '|' . $request->input('email'));
         });
