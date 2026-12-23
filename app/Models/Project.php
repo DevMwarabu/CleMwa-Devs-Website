@@ -69,6 +69,7 @@ class Project extends Model
             'type' => $this->project_type,
             'industry' => $this->industry,
             'year' => $this->completion_year,
+            'revamped' => $this->revamp_year ?: null,
             'status' => $this->status === 'ongoing' ? 'ongoing' : 'live',
             'client' => $this->client_name,
             'platforms' => $this->platforms ?? [],

@@ -193,6 +193,7 @@
                         'Industry' => $project->industry,
                         'Type' => $project->project_type,
                         'Year' => $project->completion_year,
+                        'Revamped' => $project->revamp_year,
                     ]) as $label => $value)
                     <div class="flex items-center justify-between gap-4 px-5 py-3.5">
                         <dt class="text-slate-500">{{ $label }}</dt>
