@@ -104,7 +104,7 @@ class MwarabuPortfolioSeeder extends Seeder
                 ],
                 'live_url' => 'https://xn--magdal-uta.com',
                 'image_url' => "$url/images/products/magdala.svg",
-                'gallery' => $shots('magdala', 0),
+                'gallery' => $shots('magdala', 5),
             ],
         ];
 
