@@ -34,7 +34,7 @@ class RecentProductsSeeder extends Seeder
                 'summary' => "Laundry, picked up and delivered.\nFind a laundromat near you, book a pickup, track your order live, talk to your rider and pay in the app.",
                 'type' => 'Marketplace',
                 'industry' => 'Home Services',
-                'year' => '2026',
+                'year' => '2020',
                 'live' => true,
                 'url' => 'https://luro.pro',
                 'theme' => 'teal',
