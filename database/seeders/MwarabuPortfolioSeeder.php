@@ -35,7 +35,7 @@ class MwarabuPortfolioSeeder extends Seeder
                 'client_name' => 'Open University of Kenya',
                 'industry' => 'Education',
                 'project_type' => 'Website',
-                'completion_year' => '2023',
+                'completion_year' => '2026',
                 'platforms' => ['Web'],
                 'technologies' => ['PHP', 'Twig', 'SCSS', 'JavaScript'],
                 'features_delivered' => ['Programme listings and featured programmes', 'Pathways for undergraduate, postgraduate and short courses', 'News, events and success stories', 'Quick links to student and staff portals', 'Mobile-first, accessible layout'],
