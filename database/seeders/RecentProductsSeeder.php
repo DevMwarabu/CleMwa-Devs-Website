@@ -7,7 +7,7 @@ use App\Models\Project;
 use Illuminate\Database\Seeder;
 
 /**
- * Adds the latest CleMwa apps (Luro, Luro Ops, Beadzle, Bao, Siku) as both
+ * Adds the latest CleMwa apps (Luro, Luro Ops, Beadzle, Bao, Ludo7, Siku) as both
  * Apps & Solutions entries and portfolio projects, with full write-ups and
  * screenshot galleries.
  *
@@ -156,6 +156,37 @@ class RecentProductsSeeder extends Seeder
                     'Free sample games in the browser',
                 ],
                 'results' => '<p>Bao is available on Google Play and can be tried for free in the browser.</p>',
+            ],
+            [
+                'title' => 'Ludo7',
+                'slug' => 'ludo7',
+                'tagline' => 'The classic, on a real wooden table.',
+                'summary' => "The classic, on a real wooden table.\nLudo for 2 to 6 players in 3D, on one phone, against the computer or online with friends.",
+                'type' => 'Mobile Game',
+                'industry' => 'Gaming',
+                'year' => '2026',
+                'live' => false,
+                'url' => 'https://beadzle.top/ludo/',
+                'theme' => 'orange',
+                'gallery' => $shots('ludo7', 8),
+                'technologies' => ['Unity', 'C#', '.NET', 'Node.js', 'WebSockets', 'SQLite'],
+                'platforms' => ['Android', 'iOS'],
+                'links' => [
+                    ['label' => 'Website', 'url' => 'https://beadzle.top/ludo/'],
+                ],
+                'description' => '<p>Ludo7 is a 3D Ludo game for 2 to 6 players. The dice tumbles over a wooden board, bumps into the tokens and comes to rest, and the marbles, shells and coins on the table move when they are knocked.</p><p>Families can share one phone without internet, play against the computer, or meet friends online in a room with a code. It is in early beta on Android, with the App Store and Google Play to follow.</p>',
+                'challenge' => '<p>Every family plays Ludo by its own rules, and online players need to trust a dice they cannot touch. Ludo7 had to feel like a real table, bend to house rules and stay fair.</p>',
+                'solution' => '<p>One rules engine in C# runs in the app and on the server, so a move is judged the same way everywhere. Online, the server rolls the dice. House rules such as blockades and stacks can be switched on or off, and coins only buy looks, never an advantage.</p>',
+                'features' => [
+                    'Classic board for four and a round board for six with two dice',
+                    'Offline on one phone, or against computer players on four levels',
+                    'Online rooms, ranked tables and slow games with a day for each turn',
+                    'Friends, clubs, cups and rankings',
+                    'Eight short lessons on the real board',
+                    'Boards, dice, tokens and tables to unlock by playing',
+                    'Five languages, a sign for each colour and screen reader support',
+                ],
+                'results' => '<p>Ludo7 is in early beta on Android.</p>',
             ],
             [
                 'title' => 'Siku',

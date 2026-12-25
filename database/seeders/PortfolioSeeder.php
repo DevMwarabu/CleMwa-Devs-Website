@@ -355,7 +355,7 @@ class PortfolioSeeder extends Seeder
         }
 
         // Portfolio order: flagship work first.
-        $order = ['magdapos-cloud-system', 'luro', 'gymeqora', 'luro-ops', 'vendility-pos', 'beadzle', 'bao',
+        $order = ['magdapos-cloud-system', 'luro', 'gymeqora', 'luro-ops', 'vendility-pos', 'beadzle', 'bao', 'ludo7',
             'clem-pay', 'magdapos-worker-app', 'siku', 'chamasphere', 'bree-match', 'urban-green-landscapes',
             'nvs-travel', 'clemwa-pms'];
         foreach ($order as $i => $slug) {

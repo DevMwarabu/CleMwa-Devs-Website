@@ -126,7 +126,7 @@ class MwarabuPortfolioSeeder extends Seeder
             $project->save();
         }
 
-        $order = ['magdapos-cloud-system', 'ouk-website', 'clemwa-developers', 'luro', 'gymeqora', 'luro-ops', 'vendility-pos', 'beadzle', 'bao', 'clem-pay', 'ouk-skills-matrix', 'magdala', 'magdapos-worker-app', 'siku', 'chamasphere', 'bree-match', 'urban-green-landscapes', 'nvs-travel', 'clemwa-pms'];
+        $order = ['magdapos-cloud-system', 'ouk-website', 'clemwa-developers', 'luro', 'gymeqora', 'luro-ops', 'vendility-pos', 'beadzle', 'bao', 'ludo7', 'clem-pay', 'ouk-skills-matrix', 'magdala', 'magdapos-worker-app', 'siku', 'chamasphere', 'bree-match', 'urban-green-landscapes', 'nvs-travel', 'clemwa-pms'];
         $featured = ['magdapos-cloud-system', 'ouk-website', 'luro', 'clemwa-developers'];
 
         foreach ($order as $i => $slug) {
