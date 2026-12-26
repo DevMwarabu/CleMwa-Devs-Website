@@ -63,7 +63,7 @@
                 <article class="group grid grid-cols-[38%_1fr] sm:grid-cols-[42%_1fr] overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors duration-300 hover:border-slate-300" data-reveal style="--i: {{ $loop->index % 2 }}">
                     <div class="relative min-h-[230px] sm:min-h-[320px] overflow-hidden bg-slate-100">
                         @if($member->photo_url)
-                        <img src="{{ $src($member->photo_url) }}" alt="{{ $member->name }}" class="absolute inset-0 h-full w-full object-cover object-top mix-blend-multiply grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.03]" loading="lazy">
+                        <img src="{{ $src($member->photo_url) }}" alt="{{ $member->name }}" class="absolute inset-x-0 bottom-0 h-[88%] w-full origin-bottom object-cover object-top mix-blend-multiply grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.03]" loading="lazy">
                         @else
                         <div class="grid h-full place-items-center text-3xl font-semibold text-slate-300">{{ Str::upper(Str::substr($member->name, 0, 1)) }}</div>
                         @endif
