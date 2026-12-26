@@ -61,8 +61,22 @@
                 @foreach($teamMembers as $member)
                 @php
                     $socials = collect($member->social_links ?? [])->filter(fn ($l) => !empty($l['url']));
-                    // The tag that floats over the photo on hover: where this person is most at home, in a few words.
-                    [$main, $words] = ['Mwarabu' => ['github', 'Read my code'], 'Clement' => ['instagram', 'See my designs']][$member->name] ?? ['', 'Say hi'];
+                    // The tag that floats over the photo on hover: where this person is most at home.
+                    // Every hover says something else (app.js). At most 20 letters each, or it is wider than the photo.
+                    [$main, $words] = [
+                        'Mwarabu' => ['github', [
+                            'Read my code', 'Peek at my repos', 'Commits tell all', 'Fork me', 'Star my repos',
+                            'Backend to frontend', 'I ship. Come see', 'git clone me', 'See what I build', 'Code lives here',
+                            'Open the repo', 'Bugs fear me', 'Push. Pull. Repeat', 'Full stack, for real', 'Fresh commits here',
+                            'Merge with me', 'Steal my ideas', 'No bugs. Mostly', 'Come see the source', 'Follow my commits',
+                        ]],
+                        'Clement' => ['instagram', [
+                            'See my designs', 'Pixels, but perfect', 'Come say hi', 'Follow the pixels', 'Slide into my grid',
+                            'Designed by me', 'Frontend, with flair', 'Tap for the good UI', 'See it on Insta', 'Colour is my code',
+                            'Eyes up here', 'Made in Figma', 'Pretty and it works', 'Follow for the UI', 'Catch me on Insta',
+                            'Good looks, clean UI', 'Double tap this', 'I make it pop', 'Every pixel counts', 'Meet the designer',
+                        ]],
+                    ][$member->name] ?? ['', ['Say hi']];
                     $tag = $socials->first(fn ($l) => $main !== '' && str_contains(strtolower(($l['platform'] ?? '').' '.$l['url']), $main)) ?? $socials->first();
                 @endphp
                 <article data-tag-card class="group grid sm:grid-cols-[42%_1fr] overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors duration-300 hover:border-slate-300" data-reveal style="--i: {{ $loop->index % 2 }}">
@@ -73,8 +87,8 @@
                         <div class="grid h-full place-items-center text-3xl font-semibold text-slate-300">{{ Str::upper(Str::substr($member->name, 0, 1)) }}</div>
                         @endif
                         @if($tag)
-                        <a href="{{ $tag['url'] }}" target="_blank" rel="noopener noreferrer" data-tag class="photo-tag" tabindex="-1" aria-hidden="true">{{-- the same link is in the list below --}}
-                            <span class="photo-tag-body"><x-ui.social-icon :platform="$tag['platform'] ?? ''" :url="$tag['url']" />{{ $words }}</span>
+                        <a href="{{ $tag['url'] }}" target="_blank" rel="noopener noreferrer" data-tag data-words="{{ json_encode($words) }}" class="photo-tag" tabindex="-1" aria-hidden="true">{{-- the same link is in the list below --}}
+                            <span class="photo-tag-body"><x-ui.social-icon :platform="$tag['platform'] ?? ''" :url="$tag['url']" /><span data-tag-words>{{ $words[0] }}</span></span>
                         </a>
                         @endif
                     </div>

@@ -96,16 +96,26 @@ function initTilt() {
     update();
 }
 
-// The tag over a team photo comes up somewhere else on every hover: inside the
+// The tag over a team photo says something else and comes up somewhere else on
+// every hover; no words come again before all were there. It stays inside the
 // photo, in its lower half, so that it never covers the face.
 function initTags() {
     document.querySelectorAll('[data-tag-card]').forEach((card) => {
         const tag = card.querySelector('[data-tag]');
         if (!tag) return;
         const between = (from, to) => from + Math.random() * Math.max(0, to - from);
+        const line = tag.querySelector('[data-tag-words]');
+        const words = JSON.parse(tag.dataset.words);
         let last = null;
+        let bag = [];
+
+        const nextWords = () => {
+            if (!bag.length) bag = words.filter((w) => words.length < 2 || w !== line.textContent);
+            return bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
+        };
 
         card.addEventListener('pointerenter', () => {
+            line.textContent = nextWords();
             const { clientWidth: w, clientHeight: h } = tag.parentElement;
             const half = tag.offsetWidth / 2 + 10;
             let spot;
