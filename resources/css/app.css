@@ -148,10 +148,15 @@
 @media (hover: hover) {
     [data-tag-card]:hover .photo-tag { opacity: 1; pointer-events: auto; transform: translateX(-50%) scale(1); }
 }
+[data-tag-card].has-tag .photo-tag { opacity: 1; pointer-events: auto; transform: translateX(-50%) scale(1); animation: tag-pop 420ms cubic-bezier(.34, 1.7, .5, 1); }
+@media (hover: none) {
+    .photo-tag-body { padding: 13px 16px; }  /* large enough for a finger */
+}
+@keyframes tag-pop { from { opacity: 0; transform: translateX(-50%) scale(.4); } }
 @keyframes tag-float { 50% { transform: translateY(-5px); } }
 
 @media (prefers-reduced-motion: reduce) {
-    .photo-tag { transition: none; }
+    .photo-tag, [data-tag-card].has-tag .photo-tag { transition: none; animation: none; }
     .photo-tag-body { animation: none; }
     .hero-word, .hero-fade { animation: none; }
     [data-tilt] { transform: none; }

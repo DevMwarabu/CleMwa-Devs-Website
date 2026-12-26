@@ -98,7 +98,9 @@ function initTilt() {
 
 // The tag over a team photo says something else and comes up somewhere else on
 // every hover; no words come again before all were there. It stays inside the
-// photo, in its lower half, so that it never covers the face.
+// photo, in its lower half, so that it never covers the face. A touchscreen has
+// no hover: there a tap on the photo brings it, another tap the next one, and a
+// tap anywhere else takes it away.
 function initTags() {
     document.querySelectorAll('[data-tag-card]').forEach((card) => {
         const tag = card.querySelector('[data-tag]');
@@ -114,18 +116,36 @@ function initTags() {
             return bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
         };
 
-        card.addEventListener('pointerenter', () => {
+        const show = () => {
             line.textContent = nextWords();
             const { clientWidth: w, clientHeight: h } = tag.parentElement;
             const half = tag.offsetWidth / 2 + 10;
             let spot;
             for (let i = 0; i < 8; i++) {
-                spot = [between(half, w - half), between(h * 0.5, h - tag.offsetHeight - 14)];
+                spot = [between(half, w - half), between(h * (w > h ? 0.64 : 0.5), h - tag.offsetHeight - 14)];
                 if (!last || Math.hypot(spot[0] - last[0], spot[1] - last[1]) > 50) break;
             }
             last = spot;
             tag.style.setProperty('--tag-x', `${spot[0]}px`);
             tag.style.setProperty('--tag-y', `${spot[1]}px`);
+        };
+
+        card.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'mouse') show();
+        });
+
+        let byMouse = false;
+        card.addEventListener('pointerdown', (e) => { byMouse = e.pointerType === 'mouse'; });
+        tag.parentElement.addEventListener('click', (e) => {
+            if (byMouse || tag.contains(e.target)) return;
+            show();
+            // From small to full size again, also when it was there already.
+            card.classList.remove('has-tag');
+            void tag.offsetWidth;
+            card.classList.add('has-tag');
+        });
+        document.addEventListener('pointerdown', (e) => {
+            if (!tag.parentElement.contains(e.target)) card.classList.remove('has-tag');
         });
     });
 }
