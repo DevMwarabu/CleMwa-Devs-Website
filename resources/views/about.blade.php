@@ -52,37 +52,49 @@
     </section>
     @endif
 
-    {{-- Team --}}
+    {{-- Team: photo beside the details, two cards across the page --}}
     @if($teamMembers->isNotEmpty())
     <section class="pb-16 md:pb-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-6" data-reveal><h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">The team</h2></div>
-            <div class="flex flex-wrap justify-center gap-4">
+            <x-ui.section-head title="The team" />
+            <div class="grid gap-4 lg:grid-cols-2">
                 @foreach($teamMembers as $member)
-                <div class="group w-[calc(50%-0.5rem)] sm:w-[260px] text-center" data-reveal style="--i: {{ $loop->index % 4 }}">
-                    <div class="aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+                @php $socials = collect($member->social_links ?? [])->filter(fn ($l) => !empty($l['url'])); @endphp
+                <article class="group grid grid-cols-[38%_1fr] sm:grid-cols-[42%_1fr] overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors duration-300 hover:border-slate-300" data-reveal style="--i: {{ $loop->index % 2 }}">
+                    <div class="relative min-h-[230px] sm:min-h-[320px] overflow-hidden bg-slate-100">
                         @if($member->photo_url)
-                        <img src="{{ $src($member->photo_url) }}" alt="{{ $member->name }}" class="h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.03]" loading="lazy">
+                        <img src="{{ $src($member->photo_url) }}" alt="{{ $member->name }}" class="absolute inset-0 h-full w-full object-cover object-top mix-blend-multiply grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.03]" loading="lazy">
                         @else
-                        <div class="grid h-full place-items-center text-2xl font-semibold text-slate-300">{{ Str::upper(Str::substr($member->name, 0, 1)) }}</div>
+                        <div class="grid h-full place-items-center text-3xl font-semibold text-slate-300">{{ Str::upper(Str::substr($member->name, 0, 1)) }}</div>
                         @endif
                     </div>
-                    <h3 class="mt-3 text-sm font-semibold text-slate-900">{{ $member->name }}</h3>
-                    <p class="text-xs text-slate-500">{{ $member->position }}</p>
-                    @php $socials = collect($member->social_links ?? [])->filter(fn ($l) => !empty($l['url'])); @endphp
-                    @if($socials->isNotEmpty())
-                    <ul class="mt-3 flex justify-center gap-1.5">
-                        @foreach($socials as $link)
-                        <li>
-                            <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $member->name }} on {{ $link['platform'] ?? 'social' }}" title="{{ $link['platform'] ?? '' }}"
-                               class="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-slate-500 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-900 hover:bg-slate-900 hover:text-white">
-                                <x-ui.social-icon :platform="$link['platform'] ?? ''" :url="$link['url']" />
-                            </a>
-                        </li>
-                        @endforeach
-                    </ul>
-                    @endif
-                </div>
+                    <div class="flex min-w-0 flex-col p-4 sm:p-7">
+                        <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-slate-900">{{ $member->name }}</h3>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-500">{{ $member->position }}</p>
+                        @if($member->biography)
+                        <p class="mt-4 text-xs sm:text-sm leading-relaxed text-slate-600">{{ $plain($member->biography) }}</p>
+                        @endif
+                        @if(!empty($member->expertise))
+                        <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Skills">
+                            @foreach($member->expertise as $skill)
+                            <li class="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">{{ $skill }}</li>
+                            @endforeach
+                        </ul>
+                        @endif
+                        @if($socials->isNotEmpty())
+                        <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
+                            @foreach($socials as $link)
+                            <li>
+                                <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $member->name }} on {{ $link['platform'] ?? 'social' }}" title="{{ $link['platform'] ?? '' }}"
+                                   class="grid h-9 w-9 place-items-center rounded-full border border-slate-200 text-slate-500 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-900 hover:bg-slate-900 hover:text-white">
+                                    <x-ui.social-icon :platform="$link['platform'] ?? ''" :url="$link['url']" />
+                                </a>
+                            </li>
+                            @endforeach
+                        </ul>
+                        @endif
+                    </div>
+                </article>
                 @endforeach
             </div>
         </div>
