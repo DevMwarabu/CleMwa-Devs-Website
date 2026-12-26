@@ -77,7 +77,7 @@
                         @if(!empty($member->expertise))
                         <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Skills">
                             @foreach($member->expertise as $skill)
-                            <li class="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">{{ $skill }}</li>
+                            <li class="{{ $loop->index >= 4 ? 'hidden sm:block ' : '' }}rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">{{ $skill }}</li>
                             @endforeach
                         </ul>
                         @endif
