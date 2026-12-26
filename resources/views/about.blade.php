@@ -59,13 +59,23 @@
             <x-ui.section-head title="The team" />
             <div class="grid gap-4 lg:grid-cols-2">
                 @foreach($teamMembers as $member)
-                @php $socials = collect($member->social_links ?? [])->filter(fn ($l) => !empty($l['url'])); @endphp
-                <article class="group grid sm:grid-cols-[42%_1fr] overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors duration-300 hover:border-slate-300" data-reveal style="--i: {{ $loop->index % 2 }}">
+                @php
+                    $socials = collect($member->social_links ?? [])->filter(fn ($l) => !empty($l['url']));
+                    // The tag that floats over the photo on hover: where this person is most at home, in a few words.
+                    [$main, $words] = ['Mwarabu' => ['github', 'Read my code'], 'Clement' => ['instagram', 'See my designs']][$member->name] ?? ['', 'Say hi'];
+                    $tag = $socials->first(fn ($l) => $main !== '' && str_contains(strtolower(($l['platform'] ?? '').' '.$l['url']), $main)) ?? $socials->first();
+                @endphp
+                <article data-tag-card class="group grid sm:grid-cols-[42%_1fr] overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors duration-300 hover:border-slate-300" data-reveal style="--i: {{ $loop->index % 2 }}">
                     <div class="relative aspect-[5/4] sm:aspect-auto sm:min-h-[320px] overflow-hidden bg-slate-100">
                         @if($member->photo_url)
                         <img src="{{ $src($member->photo_url) }}" alt="{{ $member->name }}" class="absolute inset-x-0 bottom-0 h-[88%] w-full origin-bottom object-cover object-top mix-blend-multiply grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.03]" loading="lazy">
                         @else
                         <div class="grid h-full place-items-center text-3xl font-semibold text-slate-300">{{ Str::upper(Str::substr($member->name, 0, 1)) }}</div>
+                        @endif
+                        @if($tag)
+                        <a href="{{ $tag['url'] }}" target="_blank" rel="noopener noreferrer" data-tag class="photo-tag" tabindex="-1" aria-hidden="true">{{-- the same link is in the list below --}}
+                            <span class="photo-tag-body"><x-ui.social-icon :platform="$tag['platform'] ?? ''" :url="$tag['url']" />{{ $words }}</span>
+                        </a>
                         @endif
                     </div>
                     <div class="flex min-w-0 flex-col p-4 sm:p-7">

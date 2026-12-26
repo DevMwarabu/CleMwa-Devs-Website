@@ -96,7 +96,32 @@ function initTilt() {
     update();
 }
 
+// The tag over a team photo comes up somewhere else on every hover: inside the
+// photo, in its lower half, so that it never covers the face.
+function initTags() {
+    document.querySelectorAll('[data-tag-card]').forEach((card) => {
+        const tag = card.querySelector('[data-tag]');
+        if (!tag) return;
+        const between = (from, to) => from + Math.random() * Math.max(0, to - from);
+        let last = null;
+
+        card.addEventListener('pointerenter', () => {
+            const { clientWidth: w, clientHeight: h } = tag.parentElement;
+            const half = tag.offsetWidth / 2 + 10;
+            let spot;
+            for (let i = 0; i < 8; i++) {
+                spot = [between(half, w - half), between(h * 0.5, h - tag.offsetHeight - 14)];
+                if (!last || Math.hypot(spot[0] - last[0], spot[1] - last[1]) > 50) break;
+            }
+            last = spot;
+            tag.style.setProperty('--tag-x', `${spot[0]}px`);
+            tag.style.setProperty('--tag-y', `${spot[1]}px`);
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    initTags();
     initReveal();
     initCountUp();
     initTilt();
