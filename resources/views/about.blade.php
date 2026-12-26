@@ -60,8 +60,8 @@
             <div class="grid gap-4 lg:grid-cols-2">
                 @foreach($teamMembers as $member)
                 @php $socials = collect($member->social_links ?? [])->filter(fn ($l) => !empty($l['url'])); @endphp
-                <article class="group grid grid-cols-[38%_1fr] sm:grid-cols-[42%_1fr] overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors duration-300 hover:border-slate-300" data-reveal style="--i: {{ $loop->index % 2 }}">
-                    <div class="relative min-h-[230px] sm:min-h-[320px] overflow-hidden bg-slate-100">
+                <article class="group grid sm:grid-cols-[42%_1fr] overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors duration-300 hover:border-slate-300" data-reveal style="--i: {{ $loop->index % 2 }}">
+                    <div class="relative aspect-[5/4] sm:aspect-auto sm:min-h-[320px] overflow-hidden bg-slate-100">
                         @if($member->photo_url)
                         <img src="{{ $src($member->photo_url) }}" alt="{{ $member->name }}" class="absolute inset-x-0 bottom-0 h-[88%] w-full origin-bottom object-cover object-top mix-blend-multiply grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.03]" loading="lazy">
                         @else
@@ -72,17 +72,17 @@
                         <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-slate-900">{{ $member->name }}</h3>
                         <p class="mt-1 text-xs sm:text-sm text-slate-500">{{ $member->position }}</p>
                         @if($member->biography)
-                        <p class="mt-4 text-xs sm:text-sm leading-relaxed text-slate-600">{{ $plain($member->biography) }}</p>
+                        <p class="mt-4 hidden sm:block text-sm leading-relaxed text-slate-600">{{ $plain($member->biography) }}</p>
                         @endif
                         @if(!empty($member->expertise))
-                        <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Skills">
+                        <ul class="mt-4 hidden sm:flex flex-wrap gap-1.5" aria-label="Skills">
                             @foreach($member->expertise as $skill)
-                            <li class="{{ $loop->index >= 4 ? 'hidden sm:block ' : '' }}rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">{{ $skill }}</li>
+                            <li class="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">{{ $skill }}</li>
                             @endforeach
                         </ul>
                         @endif
                         @if($socials->isNotEmpty())
-                        <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
+                        <ul class="mt-auto flex flex-wrap gap-1.5 pt-4 sm:pt-5">
                             @foreach($socials as $link)
                             <li>
                                 <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $member->name }} on {{ $link['platform'] ?? 'social' }}" title="{{ $link['platform'] ?? '' }}"
