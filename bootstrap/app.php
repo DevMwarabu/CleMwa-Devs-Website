@@ -26,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
             'user.token' => \App\Http\Middleware\EnsureUserPrincipal::class,
             'server.token' => \App\Http\Middleware\EnsureServerPrincipal::class,
+            'content.edit' => \App\Http\Middleware\EnsureCanEditContent::class,
         ]);
 
         $middleware->api(append: [

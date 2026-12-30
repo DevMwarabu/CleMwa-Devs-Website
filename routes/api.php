@@ -56,96 +56,101 @@ Route::middleware(['auth:sanctum', 'user.token'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'stats']);
     Route::get('/search', [SearchController::class, 'global']);
 
-    // Leads
-    Route::get('/leads', [LeadController::class, 'index']);
-    Route::get('/leads/{lead}', [LeadController::class, 'show']);
-    Route::put('/leads/{lead}', [LeadController::class, 'update']);
-    Route::delete('/leads/{lead}', [LeadController::class, 'destroy']);
+    // Content: everyone signed in reads it, only admins and editors change it
+    Route::middleware('content.edit')->group(function () {
+        // Leads
+        Route::get('/leads', [LeadController::class, 'index']);
+        Route::get('/leads/{lead}', [LeadController::class, 'show']);
+        Route::put('/leads/{lead}', [LeadController::class, 'update']);
+        Route::delete('/leads/{lead}', [LeadController::class, 'destroy']);
 
-    // Projects — full CRUD
-    Route::get('/projects', [ProjectController::class, 'index']);
-    Route::post('/projects', [ProjectController::class, 'store']);
-    Route::get('/projects/{project}', [ProjectController::class, 'show']);
-    Route::put('/projects/{project}', [ProjectController::class, 'update']);
-    Route::delete('/projects/{project}', [ProjectController::class, 'destroy']);
+        // Projects — full CRUD
+        Route::get('/projects', [ProjectController::class, 'index']);
+        Route::post('/projects', [ProjectController::class, 'store']);
+        Route::get('/projects/{project}', [ProjectController::class, 'show']);
+        Route::put('/projects/{project}', [ProjectController::class, 'update']);
+        Route::delete('/projects/{project}', [ProjectController::class, 'destroy']);
 
-    // Services — full CRUD
-    Route::get('/services', [ServiceController::class, 'index']);
-    Route::post('/services', [ServiceController::class, 'store']);
-    Route::get('/services/{service}', [ServiceController::class, 'show']);
-    Route::put('/services/{service}', [ServiceController::class, 'update']);
-    Route::delete('/services/{service}', [ServiceController::class, 'destroy']);
+        // Services — full CRUD
+        Route::get('/services', [ServiceController::class, 'index']);
+        Route::post('/services', [ServiceController::class, 'store']);
+        Route::get('/services/{service}', [ServiceController::class, 'show']);
+        Route::put('/services/{service}', [ServiceController::class, 'update']);
+        Route::delete('/services/{service}', [ServiceController::class, 'destroy']);
 
-    // Posts — full CRUD
-    Route::get('/posts', [PostController::class, 'index']);
-    Route::post('/posts', [PostController::class, 'store']);
-    Route::get('/posts/{post}', [PostController::class, 'show']);
-    Route::put('/posts/{post}', [PostController::class, 'update']);
-    Route::delete('/posts/{post}', [PostController::class, 'destroy']);
+        // Posts — full CRUD
+        Route::get('/posts', [PostController::class, 'index']);
+        Route::post('/posts', [PostController::class, 'store']);
+        Route::get('/posts/{post}', [PostController::class, 'show']);
+        Route::put('/posts/{post}', [PostController::class, 'update']);
+        Route::delete('/posts/{post}', [PostController::class, 'destroy']);
 
-    // Testimonials — full CRUD
-    Route::get('/testimonials', [TestimonialController::class, 'index']);
-    Route::post('/testimonials', [TestimonialController::class, 'store']);
-    Route::get('/testimonials/{testimonial}', [TestimonialController::class, 'show']);
-    Route::put('/testimonials/{testimonial}', [TestimonialController::class, 'update']);
-    Route::delete('/testimonials/{testimonial}', [TestimonialController::class, 'destroy']);
+        // Testimonials — full CRUD
+        Route::get('/testimonials', [TestimonialController::class, 'index']);
+        Route::post('/testimonials', [TestimonialController::class, 'store']);
+        Route::get('/testimonials/{testimonial}', [TestimonialController::class, 'show']);
+        Route::put('/testimonials/{testimonial}', [TestimonialController::class, 'update']);
+        Route::delete('/testimonials/{testimonial}', [TestimonialController::class, 'destroy']);
 
-    // Notes visitors pin on the portfolio calendar
-    Route::get('/visitor-notes', [\App\Http\Controllers\Api\VisitorNoteController::class, 'index']);
-    Route::put('/visitor-notes/{visitorNote}', [\App\Http\Controllers\Api\VisitorNoteController::class, 'update']);
-    Route::delete('/visitor-notes/{visitorNote}', [\App\Http\Controllers\Api\VisitorNoteController::class, 'destroy']);
+        // Notes visitors pin on the portfolio calendar
+        Route::get('/visitor-notes', [\App\Http\Controllers\Api\VisitorNoteController::class, 'index']);
+        Route::put('/visitor-notes/{visitorNote}', [\App\Http\Controllers\Api\VisitorNoteController::class, 'update']);
+        Route::delete('/visitor-notes/{visitorNote}', [\App\Http\Controllers\Api\VisitorNoteController::class, 'destroy']);
 
-    // Flagship Products — full CRUD
-    Route::get('/products', [FlagshipProductController::class, 'index']);
-    Route::post('/products', [FlagshipProductController::class, 'store']);
-    Route::get('/products/{flagshipProduct}', [FlagshipProductController::class, 'show']);
-    Route::put('/products/{flagshipProduct}', [FlagshipProductController::class, 'update']);
-    Route::delete('/products/{flagshipProduct}', [FlagshipProductController::class, 'destroy']);
+        // Flagship Products — full CRUD
+        Route::get('/products', [FlagshipProductController::class, 'index']);
+        Route::post('/products', [FlagshipProductController::class, 'store']);
+        Route::get('/products/{flagshipProduct}', [FlagshipProductController::class, 'show']);
+        Route::put('/products/{flagshipProduct}', [FlagshipProductController::class, 'update']);
+        Route::delete('/products/{flagshipProduct}', [FlagshipProductController::class, 'destroy']);
 
-    // File uploads
-    Route::post('/upload/image', [UploadController::class, 'image']);
+        // File uploads
+        Route::post('/upload/image', [UploadController::class, 'image']);
 
-    // Dropdown options (Settings-managed select lists: project type, status, color theme, ...)
-    Route::get('/dropdown-options/groups', [DropdownOptionController::class, 'groups']);
-    Route::post('/dropdown-options/reorder', [DropdownOptionController::class, 'reorder']);
-    Route::get('/dropdown-options', [DropdownOptionController::class, 'index']);
-    Route::post('/dropdown-options', [DropdownOptionController::class, 'store']);
-    Route::put('/dropdown-options/{dropdownOption}', [DropdownOptionController::class, 'update']);
-    Route::delete('/dropdown-options/{dropdownOption}', [DropdownOptionController::class, 'destroy']);
+        // Dropdown options (Settings-managed select lists: project type, status, color theme, ...)
+        Route::get('/dropdown-options/groups', [DropdownOptionController::class, 'groups']);
+        Route::post('/dropdown-options/reorder', [DropdownOptionController::class, 'reorder']);
+        Route::get('/dropdown-options', [DropdownOptionController::class, 'index']);
+        Route::post('/dropdown-options', [DropdownOptionController::class, 'store']);
+        Route::put('/dropdown-options/{dropdownOption}', [DropdownOptionController::class, 'update']);
+        Route::delete('/dropdown-options/{dropdownOption}', [DropdownOptionController::class, 'destroy']);
 
-    // Page Settings (Customize Site)
-    Route::get('/page-settings/{page}', [PageSettingsController::class, 'show']);
-    Route::put('/page-settings/{page}', [PageSettingsController::class, 'update']);
+        // Page Settings (Customize Site)
+        Route::get('/page-settings/{page}', [PageSettingsController::class, 'show']);
+        Route::put('/page-settings/{page}', [PageSettingsController::class, 'update']);
 
-    // Office Locations — full CRUD
-    Route::get('/office-locations', [OfficeLocationController::class, 'index']);
-    Route::post('/office-locations', [OfficeLocationController::class, 'store']);
-    Route::get('/office-locations/{officeLocation}', [OfficeLocationController::class, 'show']);
-    Route::put('/office-locations/{officeLocation}', [OfficeLocationController::class, 'update']);
-    Route::delete('/office-locations/{officeLocation}', [OfficeLocationController::class, 'destroy']);
+        // Office Locations — full CRUD
+        Route::get('/office-locations', [OfficeLocationController::class, 'index']);
+        Route::post('/office-locations', [OfficeLocationController::class, 'store']);
+        Route::get('/office-locations/{officeLocation}', [OfficeLocationController::class, 'show']);
+        Route::put('/office-locations/{officeLocation}', [OfficeLocationController::class, 'update']);
+        Route::delete('/office-locations/{officeLocation}', [OfficeLocationController::class, 'destroy']);
 
-    // Newsletter Subscribers — read + remove (created via the public site)
-    Route::get('/newsletter-subscribers', [NewsletterSubscriberController::class, 'index']);
-    Route::delete('/newsletter-subscribers/{newsletterSubscriber}', [NewsletterSubscriberController::class, 'destroy']);
+        // Newsletter Subscribers — read + remove (created via the public site)
+        Route::get('/newsletter-subscribers', [NewsletterSubscriberController::class, 'index']);
+        Route::delete('/newsletter-subscribers/{newsletterSubscriber}', [NewsletterSubscriberController::class, 'destroy']);
+
+        // Team Members — full CRUD
+        Route::get('/team-members', [TeamMemberController::class, 'index']);
+        Route::post('/team-members', [TeamMemberController::class, 'store']);
+        Route::get('/team-members/{teamMember}', [TeamMemberController::class, 'show']);
+        Route::put('/team-members/{teamMember}', [TeamMemberController::class, 'update']);
+        Route::delete('/team-members/{teamMember}', [TeamMemberController::class, 'destroy']);
+    });
 
     // Presence (who's online, and on which admin page)
     Route::post('/presence/heartbeat', [PresenceController::class, 'heartbeat']);
     Route::get('/presence', [PresenceController::class, 'index']);
 
-    // Team Members — full CRUD
-    Route::get('/team-members', [TeamMemberController::class, 'index']);
-    Route::post('/team-members', [TeamMemberController::class, 'store']);
-    Route::get('/team-members/{teamMember}', [TeamMemberController::class, 'show']);
-    Route::put('/team-members/{teamMember}', [TeamMemberController::class, 'update']);
-    Route::delete('/team-members/{teamMember}', [TeamMemberController::class, 'destroy']);
-
-    // Users — full CRUD
-    Route::get('/users', [UserController::class, 'index']);
-    Route::post('/users', [UserController::class, 'store']);
-    Route::get('/users/{user}', [UserController::class, 'show']);
-    Route::put('/users/{user}', [UserController::class, 'update']);
-    Route::delete('/users/{user}', [UserController::class, 'destroy']);
-    Route::post('/users/{user}/send-reset-link', [UserController::class, 'sendResetLink']);
+    // Users — admins only: whoever can edit users can give themselves any role
+    Route::middleware('role:Super Admin|Administrator|admin')->group(function () {
+        Route::get('/users', [UserController::class, 'index']);
+        Route::post('/users', [UserController::class, 'store']);
+        Route::get('/users/{user}', [UserController::class, 'show']);
+        Route::put('/users/{user}', [UserController::class, 'update']);
+        Route::delete('/users/{user}', [UserController::class, 'destroy']);
+        Route::post('/users/{user}/send-reset-link', [UserController::class, 'sendResetLink']);
+    });
 
     // Audit Log — read-only
     Route::middleware('permission:audit.view')->group(function () {

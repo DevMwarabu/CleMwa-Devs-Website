@@ -46,11 +46,11 @@ Route::get('/apps-solutions', [AppsSolutionsController::class, 'index'])->name('
 use App\Http\Controllers\ContactController;
 
 Route::get('/contact', [ContactController::class, 'index']);
-Route::post('/contact', [ContactController::class, 'store']);
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:public-forms');
 
 use App\Http\Controllers\NewsletterController;
 
-Route::post('/newsletter/subscribe', [NewsletterController::class, 'store']);
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->middleware('throttle:public-forms');
 
 use App\Http\Controllers\AboutController;
 

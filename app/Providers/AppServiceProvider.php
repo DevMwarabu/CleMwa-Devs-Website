@@ -2,11 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\AuditLog;
+use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -39,7 +42,27 @@ class AppServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('login', function (Request $request) {
-            return Limit::perMinute(5)->by($request->ip() . '|' . $request->input('email'));
+            $email = Str::lower(trim(is_string($request->input('email')) ? $request->input('email') : ''));
+            $limits = [
+                Limit::perMinute(5)->by('login|'.$request->ip().'|'.$email),
+                Limit::perMinute(20)->by('login-ip|'.$request->ip()),
+            ];
+
+            // Guessing one account's password from many addresses. An address that account has signed in from
+            // before is not counted, so an attack never locks the real person out.
+            if ($email !== '' && ! $this->hasSignedInFrom($email, (string) $request->ip())) {
+                $limits[] = Limit::perHour(20)->by('login-email|'.$email);
+            }
+
+            return $limits;
+        });
+
+        // Contact, newsletter and password reset forms, open to anyone.
+        RateLimiter::for('public-forms', function (Request $request) {
+            return [
+                Limit::perMinute(5)->by('pf-m|'.$request->ip()),
+                Limit::perHour(20)->by('pf-h|'.$request->ip()),
+            ];
         });
 
         \Illuminate\Support\Facades\View::composer('components.footer', function ($view) {
@@ -52,5 +75,16 @@ class AppServiceProvider extends ServiceProvider
             $view->with('footerAbout', \App\Models\AboutSetting::first());
             $view->with('foundedEvent', \App\Models\TimelineEvent::orderBy('order_column')->first());
         });
+    }
+
+    private function hasSignedInFrom(string $email, string $ip): bool
+    {
+        $userId = User::where('email', $email)->value('id');
+
+        return $userId !== null && AuditLog::where('action', 'auth.login')
+            ->where('result', 'success')
+            ->where('resource_id', $userId)
+            ->where('ip_address', $ip)
+            ->exists();
     }
 }

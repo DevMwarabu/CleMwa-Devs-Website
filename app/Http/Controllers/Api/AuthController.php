@@ -7,21 +7,29 @@ use App\Models\User;
 use App\Support\ActivityNotifier;
 use App\Support\AuditLogger;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
+    /** How long a sign-in to the admin lasts. Agent tokens (servers) do not expire. */
+    private const TOKEN_DAYS = 90;
+
     public function login(Request $request)
     {
         $request->validate([
             'email' => 'required|email',
-            'password' => 'required',
+            'password' => 'required|string',
         ]);
 
         $user = User::where('email', $request->email)->first();
 
-        if (! $user || ! Hash::check($request->password, $user->password)) {
+        // Unknown emails cost the same time as known ones, so the answer does not tell which exist.
+        $matches = Hash::check((string) $request->password, $user?->password ?? $this->unusedHash());
+
+        if (! $user || ! $matches) {
             AuditLogger::log('auth.login', 'User', $user?->id, [], ['email' => $request->email], 'failure');
 
             throw ValidationException::withMessages([
@@ -33,7 +41,7 @@ class AuthController extends Controller
         ActivityNotifier::notify("🔐 {$user->email} logged in (IP: {$request->ip()})");
 
         return response()->json([
-            'token' => $user->createToken('mobile-admin')->plainTextToken,
+            'token' => $user->createToken('mobile-admin', ['*'], now()->addDays(self::TOKEN_DAYS))->plainTextToken,
             'user' => $this->userPayload($user),
         ]);
     }
@@ -51,6 +59,11 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         return response()->json(['message' => 'Logged out successfully']);
+    }
+
+    private function unusedHash(): string
+    {
+        return Cache::rememberForever('auth.unused_hash', fn () => Hash::make(Str::random(40)));
     }
 
     private function userPayload(User $user): array

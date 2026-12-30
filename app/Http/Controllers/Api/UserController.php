@@ -99,6 +99,14 @@ class UserController extends Controller
 
         $user->save();
 
+        // A new password signs every other device out.
+        if (! empty($validated['password'])) {
+            $user->tokens()->when(
+                $request->user()->is($user) ? $request->user()->currentAccessToken()?->id : null,
+                fn ($query, $current) => $query->whereKeyNot($current),
+            )->delete();
+        }
+
         if (isset($validated['role'])) {
             $previousRole = $user->roles->first()?->name;
 
@@ -127,6 +135,7 @@ class UserController extends Controller
             return response()->json(['message' => 'Cannot delete yourself.'], 403);
         }
 
+        $user->tokens()->delete();
         $user->delete();
         return response()->json(null, 204);
     }

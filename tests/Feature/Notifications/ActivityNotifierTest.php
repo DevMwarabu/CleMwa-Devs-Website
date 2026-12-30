@@ -4,6 +4,7 @@ namespace Tests\Feature\Notifications;
 
 use App\Models\NotificationSetting;
 use App\Models\User;
+use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
@@ -21,6 +22,13 @@ class ActivityNotifierTest extends TestCase
             'telegram_bot_token' => 'test-token',
             'telegram_chat_id' => '-100123',
         ]);
+    }
+
+    private function admin(): User
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        return User::factory()->create()->assignRole('admin');
     }
 
     private function loginPayload(User $user, string $password = 'password'): array
@@ -76,7 +84,7 @@ class ActivityNotifierTest extends TestCase
     {
         Http::fake(['api.telegram.org/*' => Http::response(['ok' => true])]);
         $this->enableTelegram();
-        $user = User::factory()->create();
+        $user = $this->admin();
 
         $this->actingAs($user)->postJson('/api/projects', ['title' => 'New Portfolio Site'])->assertCreated();
 
@@ -88,7 +96,7 @@ class ActivityNotifierTest extends TestCase
     {
         Http::fake(['api.telegram.org/*' => Http::response(['ok' => true])]);
         $this->enableTelegram();
-        $user = User::factory()->create();
+        $user = $this->admin();
 
         $file = UploadedFile::fake()->image('photo.jpg');
         $this->actingAs($user)->postJson('/api/upload/image', ['image' => $file])->assertOk();
@@ -116,7 +124,7 @@ class ActivityNotifierTest extends TestCase
     {
         Http::fake(['api.telegram.org/*' => Http::response(['ok' => true])]);
         $this->enableTelegram();
-        $user = User::factory()->create();
+        $user = $this->admin();
 
         $this->actingAs($user)->postJson($endpoint, $payload)->assertCreated();
 

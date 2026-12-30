@@ -16,12 +16,13 @@ class UploadController extends Controller
     public function image(Request $request)
     {
         $request->validate([
-            'image' => 'required|file|image|max:5120', // max 5MB
+            'image' => 'required|file|mimes:jpg,jpeg,png,gif,webp,avif|max:5120', // max 5MB
         ]);
 
         $file = $request->file('image');
         $folder = 'projects';
-        $filename = Str::uuid().'.'.$file->getClientOriginalExtension();
+        // The extension comes from what the file really is, never from the name it was sent with.
+        $filename = Str::uuid().'.'.$file->extension();
         $path = $file->storeAs($folder, $filename, 'public');
 
         $url = Storage::disk('public')->url($path);

@@ -40,7 +40,7 @@ class ContactController extends Controller
             'preferred_date' => 'nullable|date',
             'preferred_time' => 'nullable|string|max:50',
             'meeting_type' => 'nullable|string|max:100',
-            'message' => 'required|string',
+            'message' => 'required|string|max:5000',
         ]);
 
         $messageParts = [];
