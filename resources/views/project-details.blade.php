@@ -57,7 +57,7 @@
 
     {{-- Gallery --}}
     @if($gallery->isNotEmpty())
-    <section class="mt-10 md:mt-14" x-data="{ open: null, shots: @js($gallery->map(fn ($g) => $src($g))->all()) }" @keydown.escape.window="open = null">
+    <section class="mt-10 md:mt-14" x-data="{ open: null, shots: @js($gallery->map(fn ($g) => $src($g))->all()), step(e, by) { if (this.open === null || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); this.open = Math.min(Math.max(this.open + by, 0), this.shots.length - 1) } }" @keydown.escape.window="open = null" @keydown.left.window="step($event, -1)" @keydown.right.window="step($event, 1)">
         @php
             // Group screenshots by device from their shape (or an explicit 'device' on the gallery item).
             $deviceOf = function ($g, $url) {
@@ -70,7 +70,7 @@
                 return match (true) {
                     $w <= 500 && $r > 0.7 && $r < 1 => 'Watch',
                     $r < 0.62 || $r >= 1.9 => 'Mobile',
-                    $r >= 1.2 && $r < 1.45 => 'Tablet',
+                    ($r >= 0.7 && $r <= 0.8) || ($r >= 1.2 && $r < 1.45) => 'Tablet',
                     default => 'Web',
                 };
             };

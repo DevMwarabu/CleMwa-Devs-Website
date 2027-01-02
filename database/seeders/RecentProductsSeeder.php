@@ -168,7 +168,7 @@ class RecentProductsSeeder extends Seeder
                 'live' => true,
                 'url' => 'https://play.google.com/store/apps/details?id=com.clemwadevelopers.ludo',
                 'theme' => 'orange',
-                'gallery' => $shots('ludo7', 8),
+                'gallery' => $shots('ludo7', 14),
                 'technologies' => ['Unity', 'C#', '.NET', 'Node.js', 'WebSockets', 'SQLite'],
                 'platforms' => ['Android'],
                 'links' => [
