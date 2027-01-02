@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\PersonalDocument;
 use App\Models\User;
 use App\Support\ActivityNotifier;
 use App\Support\AuditLogger;
@@ -73,6 +74,7 @@ class AuthController extends Controller
         return array_merge($user->toArray(), [
             'role' => $user->roles->first()?->name ?? 'admin',
             'permissions' => $user->getAllPermissions()->pluck('name'),
+            'has_documents' => PersonalDocument::where('user_id', $user->id)->exists(),
         ]);
     }
 }

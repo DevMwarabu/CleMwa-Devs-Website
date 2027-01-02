@@ -22,6 +22,7 @@ use App\Http\Controllers\Api\NotificationPolicyController;
 use App\Http\Controllers\Api\NotificationSettingController;
 use App\Http\Controllers\Api\OfficeLocationController;
 use App\Http\Controllers\Api\PageSettingsController;
+use App\Http\Controllers\Api\PersonalDocumentController;
 use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\PresenceController;
 use App\Http\Controllers\Api\ProjectController;
@@ -137,6 +138,10 @@ Route::middleware(['auth:sanctum', 'user.token'])->group(function () {
         Route::put('/team-members/{teamMember}', [TeamMemberController::class, 'update']);
         Route::delete('/team-members/{teamMember}', [TeamMemberController::class, 'destroy']);
     });
+
+    // Documents a user keeps for themselves
+    Route::get('/my-documents', [PersonalDocumentController::class, 'index']);
+    Route::put('/my-documents/{slug}', [PersonalDocumentController::class, 'update']);
 
     // Presence (who's online, and on which admin page)
     Route::post('/presence/heartbeat', [PresenceController::class, 'heartbeat']);
